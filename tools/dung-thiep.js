@@ -327,11 +327,14 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 .nut-nhac .loa-tat, .nut-nhac[aria-pressed="true"] .loa-bat{display:none}
 .nut-nhac[aria-pressed="true"] .loa-tat{display:block}
 .nut-nhac:focus-visible{outline:3px solid #FFD67A;outline-offset:3px}
+/* loa chưa được phép chạy: nút nhấp nháy nhẹ mời bấm */
+.nut-nhac.goi-y{animation:goi-y 1.4s ease-in-out infinite;background:rgba(255,214,122,.35);border-color:#FFD67A}
+@keyframes goi-y{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 
 @media (prefers-reduced-motion: reduce){
   .len{transition:opacity .4s ease;transform:none}
   .to-giay.len,.hien .to-giay.len{transform:none}
-  .may,.nhac svg,.cham.sai,.sao .nhay{animation:none}
+  .may,.nhac svg,.cham.sai,.sao .nhay,.nut-nhac.goi-y{animation:none}
 }
 `;
 
@@ -420,7 +423,7 @@ const JS = `
   /* ----- nhạc: bản "lá thư" lặp suốt lúc đọc, tới màn cuối chuyển sang "sinh nhật" -----
      Dùng Web Audio để chuyển bài mượt và chỉnh được âm lượng trên iPhone. */
   var NHAC = ${NHAC_JS};
-  var am = null, loaChinh = null, loa = {}, bai = {}, nguon = {}, choPhat = false, tatTieng = false, oCuoi = false;
+  var imLang = null, am = null, loaChinh = null, loa = {}, bai = {}, nguon = {}, choPhat = false, tatTieng = false, oCuoi = false;
   var nutNhac = document.getElementById('nut-nhac');
   function thanhBuffer(s){ var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
   function moAm(){
@@ -429,6 +432,10 @@ const JS = `
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone gạt im lặng vẫn nghe
     try { am = new AC(); } catch (e) { am = null; return; }
     if (am.resume) am.resume();
+    // iPhone: phát một mẫu rỗng ngay trong lúc bấm để mở khoá loa, và chạy một tiếng im lặng bằng thẻ audio
+    // để máy chuyển sang chế độ phát nhạc (gạt im lặng vẫn nghe, kể cả trong khung xem của ứng dụng)
+    try { var r = am.createBufferSource(); r.buffer = am.createBuffer(1, 1, 22050); r.connect(am.destination); r.start(0); } catch (e) {}
+    try { imLang = new Audio('data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA'); imLang.loop = true; imLang.setAttribute('playsinline', ''); var h = imLang.play(); if (h && h.catch) h.catch(function(){}); } catch (e) {}
     loaChinh = am.createGain(); loaChinh.gain.value = 0.85; loaChinh.connect(am.destination);
     ['thu', 'sinhNhat'].forEach(function(k){
       loa[k] = am.createGain(); loa[k].gain.value = 0; loa[k].connect(loaChinh);
@@ -441,11 +448,17 @@ const JS = `
   }
   function chinh(k, muc, nhanh){ if (loa[k]) { var g = loa[k].gain; g.cancelScheduledValues(am.currentTime); g.setTargetAtTime(muc, am.currentTime, nhanh || 0.5); } }
   function phatThu(){ choPhat = false; if (!nguon.thu) chay('thu'); chinh('thu', oCuoi ? 0 : 1, 0.8); }
+  function datNut(tat){
+    tatTieng = tat;
+    nutNhac.setAttribute('aria-pressed', tat ? 'true' : 'false');
+    nutNhac.setAttribute('aria-label', tat ? 'Bật nhạc' : 'Tắt nhạc');
+  }
   function batNhac(){
     if (!am) return;
     if (am.resume) am.resume();
     if (bai.thu) phatThu(); else choPhat = true;
     nutNhac.hidden = false;
+    setTimeout(function(){ if (am.state !== 'running' && !tatTieng) { datNut(true); nutNhac.classList.add('goi-y'); } }, 1500);
   }
   function nhacCuoi(vao){
     oCuoi = vao;
@@ -459,11 +472,15 @@ const JS = `
   }
   nutNhac.addEventListener('click', function(){
     if (!am) return;
-    tatTieng = !tatTieng;
-    nutNhac.setAttribute('aria-pressed', tatTieng ? 'true' : 'false');
-    nutNhac.setAttribute('aria-label', tatTieng ? 'Bật nhạc' : 'Tắt nhạc');
-    if (tatTieng) am.suspend(); else am.resume();
+    nutNhac.classList.remove('goi-y');
+    datNut(!tatTieng);
+    if (tatTieng) { am.suspend(); if (imLang) imLang.pause(); }
+    else { am.resume(); if (imLang) { var h = imLang.play(); if (h && h.catch) h.catch(function(){}); } if (bai.thu && !nguon.thu) phatThu(); }
   });
+  // lỡ trình duyệt chưa cho phát ở lần bấm mật mã thì lần chạm kế tiếp bất kỳ đâu sẽ mở lại loa
+  document.addEventListener('click', function(e){
+    if (am && xong && !tatTieng && am.state !== 'running' && e.target !== nutNhac && !nutNhac.contains(e.target)) am.resume();
+  }, true);
   document.addEventListener('visibilitychange', function(){
     if (!am) return;
     if (document.hidden) am.suspend(); else if (!tatTieng && xong) am.resume();

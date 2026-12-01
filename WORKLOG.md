@@ -77,6 +77,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Màn cuối thu tờ tranh còn tối đa 340px, hạ xuống 17% màn hình để chừa trời cho pháo hoa.
 - Nhạc tự soạn (`tools/lam-nhac.py`, ra `nhac/thu.mp3` và `nhac/sinh-nhat.mp3`): bản "lá thư" là giai điệu agent tự soạn, Rê trưởng, 76 nhịp mỗi phút, dài 2 phút 10 giây, lặp lại. Bản "sinh nhật" là Happy Birthday (giai điệu đã thuộc phạm vi công cộng) bằng hộp nhạc, nhịp 3/4, hai lượt, 39 giây. Agent không nghe được nên chỉ kiểm bằng số đo (không rè, giai điệu chiếm phần lớn năng lượng ở dải loa điện thoại). Owner cần nghe và duyệt.
 - Cách phát: nhạc bắt đầu khi nhập đúng 1314 (lần bấm phím đầu tiên mở loa vì trình duyệt chỉ cho phát tiếng sau khi người xem bấm). Tới màn cuối thì chuyển sang bản sinh nhật, rời màn cuối thì quay về. Nút tắt bật nhạc ở góc trên bên phải. Rời ứng dụng thì nhạc tạm dừng. Trên iPhone có đặt chế độ phát để gạt im lặng vẫn nghe.
+- Owner báo không nghe thấy nhạc (01/12, chưa rõ máy và trình duyệt). Agent thêm: phát mẫu rỗng và một thẻ audio im lặng ngay lần bấm phím đầu để mở loa iPhone, bấm bất kỳ đâu sẽ mở lại loa nếu còn bị chặn, sau 1,5 giây mà loa chưa chạy thì nút nhạc nhấp nháy mời bấm. Chưa xác nhận được trên máy thật.
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -172,3 +173,4 @@ Những điều dễ vấp:
 | 01/12 | Màn cuối: trời chạng vạng có sao và pháo hoa sau tờ tranh |
 | 01/12 | Thêm index.html và .nojekyll để owner bật GitHub Pages xem thử |
 | 01/12 | Tự soạn nhạc hộp nhạc (bản lá thư và Happy Birthday), nhúng vào thiệp, chuyển bài ở màn pháo hoa, nút tắt nhạc |
+| 01/12 | Owner không nghe thấy nhạc: thêm các bước mở loa cho iPhone và nút nhạc nhấp nháy khi loa bị chặn |
