@@ -15,7 +15,7 @@ Mỗi file HTML là một file duy nhất, mở offline được bằng cách b�
 
 Thiệp kéo, dựng từ hai cảnh trên:
 
-- `thiep.html`: màn nhập mật mã, rồi một câu chuyện kéo dọc. Mỗi lần kéo xuống một khoảnh khắc chạy lên, trời đổi từ rạng đông sang hoàng hôn trên nền đồi thông, LangBiang và nhà thờ. Mỗi màn là một đoạn của lá thư, từng câu hiện ra lần lượt trên một tờ thư mờ. Màn cuối là tờ tranh có gió của cảnh 02 kèm lời chúc. Lá thư nằm ở mảng `THU` đầu `tools/dung-thiep.js`.
+- `thiep.html`: màn nhập mật mã, rồi một câu chuyện kéo dọc. Mỗi lần kéo xuống một khoảnh khắc chạy lên, trời đổi từ rạng đông sang hoàng hôn trên nền đồi thông, LangBiang và nhà thờ. Mỗi màn là một đoạn của lá thư, từng câu hiện ra lần lượt trên một tờ thư mờ. Thư có hai bản: bản ngắn chỉ gồm những câu quan trọng (hiện mặc định) và bản dài. Màn cuối là trời chạng vạng có pháo hoa, tờ tranh có gió của cảnh 02 kèm lời chúc, và hai nút để đọc bản kia hoặc xem lại từ đầu. Lá thư nằm ở mảng `THU` đầu `tools/dung-thiep.js`.
 
 Công cụ:
 

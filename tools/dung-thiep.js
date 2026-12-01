@@ -85,15 +85,18 @@ const hexPha = (a, b, k) => '#' + [1, 3, 5].map((o) => {
   const x = parseInt(a.slice(o, o + 2), 16), y = parseInt(b.slice(o, o + 2), 16);
   return Math.round(x + (y - x) * k).toString(16).padStart(2, '0');
 }).join('');
+// Màn cuối (tờ tranh và pháo hoa): trời chạng vạng, mặt trời đã lặn, sao hiện lên.
+const DEM = { t: ['#1B2152', '#463C78', '#A8607A'], d: ['#4A4170', '#2E2A52', '#1A1834'], mt: '#FFB070', may: '#5C4F86', suong: 0.15, sao: 1 };
 const SO_MAN = CAU_CHUYEN.length + 2;
-const MAU = Array.from({ length: SO_MAN }, (_, i) => {
-  const x = i / (SO_MAN - 1) * (MOC_MAU.length - 1), i0 = Math.min(Math.floor(x), MOC_MAU.length - 2), k = x - i0;
+const SO_THU = SO_MAN - 1; // màn mở đầu và các màn thư, chia đều bảy mốc gốc; câu hỏi cuối rơi đúng hoàng hôn
+const MAU = Array.from({ length: SO_THU }, (_, i) => {
+  const x = i / (SO_THU - 1) * (MOC_MAU.length - 1), i0 = Math.min(Math.floor(x), MOC_MAU.length - 2), k = x - i0;
   const A = MOC_MAU[i0], B = MOC_MAU[i0 + 1];
   return {
     t: A.t.map((c, j) => hexPha(c, B.t[j], k)), d: A.d.map((c, j) => hexPha(c, B.d[j], k)),
-    mt: hexPha(A.mt, B.mt, k), may: hexPha(A.may, B.may, k), suong: +(A.suong + (B.suong - A.suong) * k).toFixed(3),
+    mt: hexPha(A.mt, B.mt, k), may: hexPha(A.may, B.may, k), suong: +(A.suong + (B.suong - A.suong) * k).toFixed(3), sao: 0,
   };
-});
+}).concat([DEM]);
 
 /* ---------- vẽ dãy đồi Đà Lạt (bóng đổ, không viền) ---------- */
 let seed = 20261124;
@@ -129,6 +132,15 @@ function thong(x, y, h) {
     d += ` M${f(x)},${f(yt)} L${f(x + w)},${f(yt + cao + R(-2, 2))} L${f(x + w * 0.35)},${f(yt + cao * 0.8)} L${f(x - w * 0.35)},${f(yt + cao * 0.8)} L${f(x - w)},${f(yt + cao + R(-2, 2))} Z`;
   }
   return d;
+}
+
+function veSao() {
+  let s = '';
+  for (let i = 0; i < 46; i++) {
+    const x = R(6, 594), y = R(8, 300), r = R(0.7, 1.7);
+    s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}"${i % 5 === 0 ? ` class="nhay" style="--d:${f(-R(0, 3))}s"` : ''}/>`;
+  }
+  return `<svg class="sao" viewBox="0 0 600 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><g fill="#FFF6DE">${s}</g></svg>`;
 }
 
 function veDoi() {
@@ -186,7 +198,7 @@ const CSS = `
 :root{
   --muc:#2E384C; --giay:#F9F6EF; --chi:#8E6527; --ban:#1B2030;
   --t1:${m0.t[0]}; --t2:${m0.t[1]}; --t3:${m0.t[2]}; --d1:${m0.d[0]}; --d2:${m0.d[1]}; --d3:${m0.d[2]};
-  --mt:${m0.mt}; --may:${m0.may}; --suong:${m0.suong};
+  --mt:${m0.mt}; --may:${m0.may}; --suong:${m0.suong}; --sao:0;
   --cot:min(100vw,560px);
   --chu-de:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif",serif;
   --chu-tay:'Charm','Lucida Calligraphy','Apple Chancery',cursive;
@@ -211,6 +223,11 @@ p{margin:0}
 .doi{position:absolute;left:0;bottom:0;width:100%;height:52%;display:block}
 .d1{fill:var(--d1)}.d2{fill:var(--d2)}.d3{fill:var(--d3)}
 .suong{opacity:var(--suong)}
+.sao{position:absolute;left:0;top:0;width:100%;height:60%;opacity:var(--sao);display:block}
+.sao .nhay{animation:sao-nhay 3s ease-in-out var(--d,0s) infinite}
+@keyframes sao-nhay{0%,100%{opacity:1}50%{opacity:.3}}
+/* pháo hoa: nằm trên trời nhưng sau tờ tranh, chỉ vẽ khi màn cuối đang hiện */
+.phao-hoa{position:fixed;top:0;left:50%;width:var(--cot);height:100vh;height:100lvh;transform:translateX(-50%);z-index:0;pointer-events:none}
 
 /* câu chuyện kéo dọc */
 .truyen{position:relative;z-index:1;width:var(--cot);margin:0 auto;transition:opacity .45s ease}
@@ -245,7 +262,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 .cau.len{transform:none;transition:opacity 1s ease;transition-delay:calc(.35s + var(--i,0) * .32s)}
 .cau-lon{font-style:italic;font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.4;max-width:15em;text-wrap:balance;
   text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8);margin-top:10vh}
-.loi-dan{font-style:italic;font-size:1rem;color:#5A6478;margin-bottom:6px}
+.loi-dan{font-style:italic;font-size:clamp(.88rem,4vw,1rem);color:#5A6478;margin-bottom:6px;text-wrap:balance}
 .dong-chu{font-style:italic;font-size:clamp(1.3rem,5.6vw,1.65rem);line-height:1.45;max-width:17em;text-wrap:balance}
 .dong-chu + .dong-chu{margin-top:.55em}
 .luc,.goi,.dong-chu,.nhac{text-shadow:0 0 14px rgba(255,247,232,.9),0 0 3px rgba(255,247,232,.7)}
@@ -258,12 +275,14 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 .hien .len{opacity:1;transform:none}
 
 /* màn cuối: tờ tranh có gió và lời chúc */
-.khuc.khuc.cuoi{padding-top:12vh;padding-bottom:max(14vh, env(safe-area-inset-bottom, 0px));justify-content:center}
-.to-giay{margin:0;width:min(100%,400px);background:var(--giay);border-radius:3px;padding:10px 10px 22px;
+/* màn cuối vừa đúng một màn hình: khoảng trời phía trên để pháo hoa nổ, tờ tranh và hai nút bên dưới */
+.khuc.khuc.cuoi{min-height:100vh;min-height:100svh;padding-top:17vh;padding-bottom:max(3vh, env(safe-area-inset-bottom, 0px));justify-content:flex-start}
+.khuc.cuoi .noi{width:100%;display:flex;flex-direction:column;align-items:center}
+.to-giay{margin:0;width:min(90%,340px);background:var(--giay);border-radius:3px;padding:10px 10px 22px;
   box-shadow:0 22px 44px -20px rgba(20,16,40,.7),0 2px 8px rgba(20,16,40,.25)}
 .to-giay img{display:block;width:100%;height:auto;border-radius:1px}
 .to-giay figcaption{padding:18px 8px 0;color:var(--chi)}
-.loi-cuoi{font-family:var(--chu-tay);font-weight:700;font-size:clamp(1.55rem,7vw,2rem);line-height:1.25}
+.loi-cuoi{font-family:var(--chu-tay);font-weight:700;font-size:clamp(1.12rem,6vw,1.85rem);line-height:1.25}
 .ky{font-style:italic;font-size:1rem;color:#5A6478;margin-top:12px;text-align:right;padding-right:6px}
 .to-giay.len{transform:translateY(60px) rotate(-2.5deg)}
 .hien .to-giay.len{transform:rotate(-.6deg)}
@@ -298,7 +317,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 @media (prefers-reduced-motion: reduce){
   .len{transition:opacity .4s ease;transform:none}
   .to-giay.len,.hien .to-giay.len{transform:none}
-  .may,.nhac svg,.cham.sai{animation:none}
+  .may,.nhac svg,.cham.sai,.sao .nhay{animation:none}
 }
 `;
 
@@ -369,6 +388,8 @@ const JS = `
     var sn = Math.sin(Math.PI * (0.06 + 0.86 * q));
     var x = (0.88 - 0.74 * q) * w, y = (0.70 - 0.64 * sn * sn) * h;
     matTroi.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    matTroi.style.opacity = Math.max(0, Math.min(1, n - vt)).toFixed(3);
+    s.setProperty('--sao', ((A.sao || 0) + ((B.sao || 0) - (A.sao || 0)) * k).toFixed(3));
   }
   var cho = false;
   function goi(){ if (!cho) { cho = true; requestAnimationFrame(capNhat); } }
@@ -378,6 +399,58 @@ const JS = `
   doMoc(); capNhat();
 
   /* ----- chữ chạy lên khi khúc vào vùng giữa màn hình, kéo ngược lên thì chạy lại ----- */
+  /* ----- pháo hoa ở màn cuối ----- */
+  var giam = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('phao-hoa'), ctx = cv.getContext && cv.getContext('2d');
+  var MAU_PHAO = ['#FFD67A', '#FF9FB4', '#9FD8EC', '#FFF4D6', '#C9B8F0', '#FFB36B'];
+  var ten = [], hat = [], dangBan = false, dangVe = false, lanCuoi = 0, khoang = 0, dem = 0, cw = 0, ch = 0;
+  function coGian(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = cv.clientWidth; ch = cv.clientHeight; cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function chon(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function phong(){
+    // tên lửa bay từ chân đồi lên, nổ ở khoảng trời phía trên
+    var ben = Math.random() < 0.3, x = ben ? (Math.random() < 0.5 ? 0.06 + Math.random() * 0.08 : 0.86 + Math.random() * 0.08) : 0.14 + Math.random() * 0.72;
+    ten.push({ x: cw * x, y: ch + 8, vx: (Math.random() - 0.5) * 0.5,
+      vy: -(ch * 0.0122 + Math.random() * ch * 0.003), dinh: ch * (ben ? 0.16 + Math.random() * 0.2 : 0.04 + Math.random() * 0.1), mau: chon(MAU_PHAO) });
+  }
+  function no(t){
+    var n = 48 + Math.floor(Math.random() * 26), mau2 = chon(MAU_PHAO), luc = 1.5 + Math.random() * 1.3;
+    for (var i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2 + Math.random() * 0.12, v = luc * (0.55 + Math.random() * 0.75);
+      hat.push({ x: t.x, y: t.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, song: 1, giam: 0.0105 + Math.random() * 0.009,
+        mau: i % 3 ? t.mau : mau2, r: 1.2 + Math.random() * 1.2 });
+    }
+  }
+  function khung(ts){
+    if (!dangBan && !ten.length && !hat.length) { ctx.clearRect(0, 0, cw, ch); dangVe = false; return; }
+    requestAnimationFrame(khung);
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.24)'; ctx.fillRect(0, 0, cw, ch);
+    ctx.globalCompositeOperation = 'lighter';
+    if (dangBan && ts - lanCuoi > khoang) { phong(); lanCuoi = ts; khoang = dem++ < 6 ? 360 : 850 + Math.random() * 1000; }
+    for (var i = ten.length - 1; i >= 0; i--) {
+      var t = ten[i]; t.x += t.vx; t.y += t.vy; t.vy += ch * 0.00009;
+      ctx.fillStyle = t.mau; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(t.x, t.y, 1.8, 0, 6.2832); ctx.fill();
+      if (t.y <= t.dinh || t.vy >= -0.5) { no(t); ten.splice(i, 1); }
+    }
+    for (var j = hat.length - 1; j >= 0; j--) {
+      var h = hat[j]; h.vx *= 0.986; h.vy = h.vy * 0.986 + 0.03; h.x += h.vx; h.y += h.vy; h.song -= h.giam;
+      if (h.song <= 0) { hat.splice(j, 1); continue; }
+      ctx.globalAlpha = Math.min(1, h.song * 1.3); ctx.fillStyle = h.mau;
+      ctx.beginPath(); ctx.arc(h.x, h.y, h.r * (0.5 + h.song * 0.5), 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function phaoHoa(bat){
+    if (giam || !ctx) return;
+    if (bat && !dangBan) { dem = 0; khoang = 0; coGian(); }
+    dangBan = bat;
+    if (bat && !dangVe) { dangVe = true; requestAnimationFrame(khung); }
+  }
+  window.addEventListener('resize', function(){ if (dangVe) coGian(); });
+
   /* ----- hai nút cuối thiệp: xem lại từ đầu, hoặc đổi bản thư ----- */
   var truyen = document.getElementById('truyen');
   function lamLai(doiBan){
@@ -385,6 +458,7 @@ const JS = `
     setTimeout(function(){
       if (doiBan) document.body.classList.toggle('doc-dai');
       [].forEach.call(truyen.querySelectorAll('.hien'), function(el){ el.classList.remove('hien'); });
+      phaoHoa(false);
       window.scrollTo(0, 0); doMoc(); capNhat();
       truyen.classList.remove('mo-di');
       setTimeout(function(){ khuc[0].classList.add('hien'); }, 350);
@@ -395,7 +469,11 @@ const JS = `
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(ds){
-      ds.forEach(function(d){ if (!document.body.classList.contains('khoa')) d.target.classList.toggle('hien', d.isIntersecting); });
+      ds.forEach(function(d){
+        if (document.body.classList.contains('khoa')) return;
+        d.target.classList.toggle('hien', d.isIntersecting);
+        if (d.target.parentNode.classList.contains('cuoi')) phaoHoa(d.isIntersecting);
+      });
     }, { rootMargin: '-12% 0px -40% 0px', threshold: 0 });
     [].forEach.call(document.querySelectorAll('.noi'), function(el){ io.observe(el); });
   } else {
@@ -439,6 +517,7 @@ const THAN = `<!-- ============================================================
 
 <div class="san-khau" id="san-khau" aria-hidden="true">
   <div class="mat-troi" id="mat-troi"></div>
+  ${veSao()}
   <div class="may a"></div><div class="may b"></div><div class="may c"></div>
   ${veDoi()}
 </div>
@@ -481,6 +560,7 @@ ${khucHtml}
   </section>
 </main>
 
+<canvas class="phao-hoa" id="phao-hoa" aria-hidden="true"></canvas>
 <script>${JS}</script>
 <!-- PHÔNG CHỮ NHÚNG: đừng sửa -->
 <style>${FONT}</style>`;

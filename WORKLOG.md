@@ -50,6 +50,8 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Xưng hô trên thiệp: "anh" với "em" (owner đổi ngày 01/12, thay cho "tui" với "bà").
 - Màn mở đầu ghi "Gửi Thư," (owner đổi từ "Gửi Vê" sang "Gửi Hoa", rồi ngày 01/12 sang "Gửi Thư"). Tên tab: "Thiệp gửi Thư".
 - Tên ký dưới lời chúc: "Chồng em".
+- Kéo tới cuối thiệp có cảnh bắn pháo hoa chúc mừng sinh nhật (owner nêu ý ngày 01/12).
+- Nhạc: owner đang tính ghép đoạn hợp của hai bài "Thanh Tâm" và "Cứ Thế". Chưa làm, chờ owner gửi file nhạc và chọn đoạn.
 - Thư có hai bản. Bản ngắn chỉ gồm những câu quan trọng, hiện mặc định. Bản dài là nguyên lá thư. Kéo tới cuối có hai nút: đổi sang bản kia, hoặc xem lại từ đầu. Chữ thêu trên tai thỏ vẫn giữ "Tặng Vê" và "Minh Thư".
 - Màn khoá: thay "Thiệp này có khoá" bằng nguyên câu "Hôm nay là 1 ngày đẹp trời anh rất thích em thấy thế nào" (ban đầu là "tui rất thích bà", đổi theo xưng hô mới). Ba chữ "thấy thế nào" là một phần của câu, không phải owner hỏi ý agent. Giữ nguyên từng chữ, không tách, không sửa, không nhận xét câu này khi owner không hỏi. Agent đã hiểu sai hai lần: lần đầu tách câu ra hai chỗ, lần sau cắt mất "thấy thế nào".
 - Cảnh 02: bàn và người phải cân đối. Bản bàn nhỏ bằng một phần tư người đã bị chê.
@@ -71,6 +73,8 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Nét mặt khi bật `NET_MAT` (vẽ ở `netMat()` và `mat()`): mắt nâu sẫm, mí trên đậm, chân mày ngang mảnh dưới mái thưa, mũi một nét cong, môi hồng san hô. Hiện đang tắt.
 - Bản ngắn (`THU_NGAN`): agent tự nhặt câu, owner chưa duyệt. Mỗi màn hai, ba câu lấy nguyên văn từ đoạn tương ứng, chỉ viết hoa chữ đầu dòng. "21/10." và "1314" hiện to bằng chữ viết tay. Câu hỏi "Vậy em có muốn..." giống bản dài. Bản ngắn hiện chữ to trên trời, không có tờ thư.
 - Hai nút cuối thiệp: owner nói "chọn lại hoặc đọc bản dài", agent hiểu "chọn lại" là xem lại từ đầu. Nút chính "Đọc thư đầy đủ" (ở bản dài thì thành "Đọc bản ngắn"), nút phụ "Xem lại từ đầu". Bấm nút nào thì trang mờ đi, về đầu, rồi hiện lại từ màn mở đầu.
+- Pháo hoa: màn cuối đổi sang trời chạng vạng (mặt trời lặn hẳn, sao hiện lên), các màn thư vẫn đi từ rạng đông tới hoàng hôn, câu hỏi cuối rơi đúng hoàng hôn. Pháo nổ ở khoảng trời phía trên tờ tranh và hai bên, nằm sau tờ tranh nên không che hình. Sáu quả đầu bắn dồn, sau đó thưa dần. Chỉ chạy khi màn cuối đang hiện, tắt nếu máy bật giảm chuyển động. Màu pháo lấy từ bảng màu tranh (vàng, hồng, xanh nhạt, kem, tím nhạt, cam).
+- Màn cuối thu tờ tranh còn tối đa 340px, hạ xuống 17% màn hình để chừa trời cho pháo hoa.
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -80,8 +84,9 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 
 1. Chờ owner xem lại cảnh 02 sau khi phóng bàn ghế cho cân với người.
 2. Chờ owner duyệt các câu agent nhặt cho bản ngắn.
-3. Agent chưa xem được GIF chạy liên tục, chỉ so được từng khung. Độ mượt do owner kiểm tra. Tương tự, thiệp kéo mới được chụp từng mốc ở cỡ 390x844, chưa thử trên điện thoại thật.
-4. Chưa chốt cách đưa thiệp tới tay cô ấy (đường dẫn nào, mã QR hay gửi tin nhắn). Mật mã chỉ kiểm tra ngay trên trang nên không phải là bảo mật thật.
+3. Nhạc: cần owner gửi file hai bài và mốc giờ từng đoạn. Agent không nghe được nhạc nên không tự chọn được đoạn hợp.
+4. Agent chưa xem được GIF chạy liên tục, chỉ so được từng khung. Độ mượt do owner kiểm tra. Tương tự, thiệp kéo mới được chụp từng mốc ở cỡ 390x844, chưa thử trên điện thoại thật.
+5. Chưa chốt cách đưa thiệp tới tay cô ấy (đường dẫn nào, mã QR hay gửi tin nhắn). Mật mã chỉ kiểm tra ngay trên trang nên không phải là bảo mật thật.
 
 ## 6. Làm việc với script
 
@@ -97,7 +102,8 @@ node tools/dung-thiep.js                            # dựng lại thiep.html (c
 Thiệp kéo (`tools/dung-thiep.js`):
 
 - Sửa lời ở khối "NỘI DUNG" đầu file. Lá thư nằm ở mảng `THU`, mỗi phần tử một đoạn. `LOI_DAN` và `LOI_CUOI` phải ghép lại đúng bằng đoạn cuối của `THU`, script báo lỗi nếu lệch. Câu được tách tự động sau dấu chấm, chấm hỏi, chấm than.
-- Màu trời: bảy mốc gốc ở `MOC_MAU`, script tự chia đều cho số màn thật. Thêm hay bớt đoạn thư không cần sửa bảng màu.
+- Màu trời: bảy mốc gốc ở `MOC_MAU`, script tự chia đều cho màn mở đầu và các màn thư. Màn cuối dùng riêng mốc `DEM` (chạng vạng, có `sao: 1` để hiện sao).
+- Pháo hoa vẽ bằng canvas `#phao-hoa` (z-index 0, sau tờ tranh), bật tắt theo việc màn cuối vào hay ra khỏi vùng giữa màn hình. Thêm hay bớt đoạn thư không cần sửa bảng màu.
 - Mặt trời đi sau tờ thư nên không làm chữ khó đọc. Đoạn một câu không có tờ thư, đổi vị trí của nó thì chụp lại để soi.
 - `.doan` dùng `word-break: keep-all` để cụm chữ Hán (一三一四, 一生一世) không bị ngắt giữa dòng.
 - Làm lại GIF cảnh 02 xong phải chạy lại `dung-thiep.js` vì GIF được nhúng thẳng vào `thiep.html`.
@@ -159,3 +165,4 @@ Những điều dễ vấp:
 | 01/12 | Đưa nguyên văn lá thư của owner vào thiệp kéo: tám màn thư, câu hỏi đứng riêng, lời chúc cuối trên tờ tranh |
 | 01/12 | Vẽ thử nét mặt cô gái theo ảnh owner gửi (mắt, chân mày, mũi, môi), có công tắc `NET_MAT` để quay về mặt cũ. Làm lại hai GIF |
 | 01/12 | Tắt nét mặt theo ý owner. Thư làm hai bản, bản ngắn mặc định, hai nút cuối thiệp. Đổi thành "Gửi Thư", ký "Chồng em". Làm lại hai GIF |
+| 01/12 | Màn cuối: trời chạng vạng có sao và pháo hoa sau tờ tranh |
