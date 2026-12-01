@@ -17,7 +17,7 @@ const path = require('path');
 
 /* ---------- NỘI DUNG ---------- */
 const MAT_MA = '1314';
-const TIEU_DE_TAB = 'Thiệp gửi Hoa';
+const TIEU_DE_TAB = 'Thiệp gửi Thư';
 // Màn khoá: câu của owner, giữ nguyên từng chữ, chỉ ngắt dòng cho vừa màn hình. Bốn ô mật mã nằm ngay dưới.
 const KHOA = { tieuDe: ['Hôm nay là 1 ngày đẹp trời', 'anh rất thích em', 'thấy thế nào'], phu: 'Nhập bốn số để mở thiệp' };
 // LÁ THƯ: nguyên văn của owner, mỗi phần tử là một đoạn. Không sửa chữ nào.
@@ -34,16 +34,36 @@ const THU = [
   'Vậy em có muốn cùng anh đồng hành qua quãng đời phía trước không?',
   'Và điều quan trọng nhất của ngày hôm nay: chúc mừng sinh nhật em, tình yêu của đời anh.',
 ];
+// BẢN NGẮN (hiện mặc định): những câu quan trọng nhặt nguyên văn từ THU, mỗi đoạn một mảng, cùng thứ tự.
+// Chỉ được nhặt chữ có sẵn trong đoạn tương ứng (riêng chữ đầu dòng có thể viết hoa), script kiểm khi dựng.
+// Dòng ngắn như ngày tháng, con số thì hiện to bằng chữ viết tay. Đoạn cuối dùng chung với bản dài nên không có ở đây.
+const THU_NGAN = [
+  ['Kỉ niệm rốt cuộc là gì,', 'mà mỗi lần nhắc đến, lòng người vừa thấy hạnh phúc lại vừa thấy đau.'],
+  ['21/10.', 'Anh nhìn thấy nỗi buồn trong mắt em.', 'Anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.'],
+  ['Em có tin vào duyên số không?', 'Từng chút một đưa anh lại gần em hơn.'],
+  ['Chồng tương lai của em phải là một người giỏi giang.', 'Anh xin phép được nộp đơn ứng tuyển vào vị trí ấy.', 'Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.'],
+  ['Người ta không bói ra được khi nào em gặp chồng.', 'Vì chúng mình đã gặp nhau từ rất lâu rồi.'],
+  ['Em từng hỏi anh, vì sao anh yêu em.', 'Anh yêu em vì em là em, chẳng vì điều gì khác.'],
+  ['1314', '"một đời một kiếp"', 'Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.'],
+  ['Vậy em có muốn cùng anh đồng hành qua quãng đời phía trước không?'],
+];
+if (THU_NGAN.length !== THU.length - 1) throw new Error('Bản ngắn phải có đúng một mục cho mỗi đoạn thư, trừ đoạn cuối.');
+THU_NGAN.forEach((dong, i) => dong.forEach((d) => {
+  const goc = THU[i], vt = goc.toLowerCase().indexOf(d.toLowerCase());
+  if (vt < 0 || goc.slice(vt + 1, vt + d.length) !== d.slice(1)) throw new Error(`Bản ngắn, đoạn ${i + 1}: "${d}" không có nguyên văn trong lá thư.`);
+}));
+// Hai nút cuối thiệp: xem lại từ đầu, hoặc đổi sang bản kia.
+const NUT = { lai: 'Xem lại từ đầu', dai: 'Đọc thư đầy đủ', ngan: 'Đọc bản ngắn' };
 const cau = (doan) => doan.split(/(?<=[.?!])\s+(?=\S)/); // tách đoạn thành từng câu, giữ nguyên chữ
 
-const MO_DAU = { goi: 'Gửi Hoa,', doan: THU[0], nhac: 'Kéo xuống nha' };
+const MO_DAU = { goi: 'Gửi Thư,', doan: THU[0], nhac: 'Kéo xuống nha' };
 // Mỗi màn kéo là một đoạn thư. Đoạn chỉ có một câu thì hiện to ở giữa trời, không nằm trên tờ thư.
 const CAU_CHUYEN = THU.slice(1, -1).map((doan) => ({ doan }));
 // Đoạn cuối gắn vào tờ tranh: một dòng dẫn nhỏ, rồi lời chúc viết tay ngắt làm hai dòng.
 const LOI_DAN = 'Và điều quan trọng nhất của ngày hôm nay:';
 const LOI_CUOI = ['chúc mừng sinh nhật em,', 'tình yêu của đời anh.'];
 if (`${LOI_DAN} ${LOI_CUOI.join(' ')}` !== THU[THU.length - 1]) throw new Error('Lời trên tờ tranh phải khớp nguyên văn đoạn cuối của lá thư.');
-const KY_TEN = '[Tên người gửi]';
+const KY_TEN = 'Chồng em';
 const GIF_CUOI = 'phac-thao-la-mozza'; // tên file GIF ở gốc repo, không kèm đuôi
 const MO_TA_GIF = 'Tranh vẽ có gió: cô gái búi tóc mặc đầm vàng bơ cổ tim có nơ xanh trên vai, một tay ôm đoá hoa xanh trắng, tay kia ôm bé thỏ bông, đứng trong sân vườn quán La Mozza lúc hoàng hôn';
 
@@ -150,6 +170,7 @@ function veDoi() {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dongChu = (arr, lop = 'dong-chu', batDau = 0) => arr.map((s, i) => `<p class="${lop} len" style="--i:${batDau + i}">${esc(s)}</p>`).join('\n      ');
 // một đoạn thư: các câu nằm liền nhau như đoạn văn, câu nào tới lượt thì hiện ra
+const dongNgan = (arr) => arr.map((d, i) => `<p class="${d.length <= 6 ? 'y-so' : 'y'} len" style="--i:${i}">${esc(d)}</p>`).join('\n        ');
 const doanThu = (doan, batDau = 0) => `<p class="doan">${cau(doan).map((c, i) => `<span class="cau len" style="--i:${batDau + i}">${esc(c)}</span>`).join(' ')}</p>`;
 
 const root = path.join(__dirname, '..');
@@ -192,7 +213,24 @@ p{margin:0}
 .suong{opacity:var(--suong)}
 
 /* câu chuyện kéo dọc */
-.truyen{position:relative;z-index:1;width:var(--cot);margin:0 auto}
+.truyen{position:relative;z-index:1;width:var(--cot);margin:0 auto;transition:opacity .45s ease}
+.truyen.mo-di{opacity:0}
+/* hai bản thư: mặc định bản ngắn, thêm lớp doc-dai vào body thì hiện bản dài */
+body:not(.doc-dai) .ban-dai, body.doc-dai .ban-ngan{display:none!important}
+div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-items:center}
+.y{font-style:italic;font-size:clamp(1.28rem,5.6vw,1.6rem);line-height:1.42;max-width:16em;text-wrap:balance;
+  text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8)}
+.y + .y, .y-so + .y, .y + .y-so{margin-top:.7em}
+.y-so{font-family:var(--chu-tay);font-weight:700;font-size:clamp(2.6rem,12vw,3.4rem);line-height:1.1;
+  text-shadow:0 0 18px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8)}
+/* hai nút cuối thiệp */
+.lua-chon{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.nut{font-family:var(--chu);font-size:.95rem;font-weight:600;letter-spacing:.02em;min-height:46px;padding:0 22px;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(255,248,236,.85);background:rgba(255,248,236,.16);color:#FFF8EC;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:background .15s,transform .15s}
+.nut-chinh{background:#FFF8EC;color:var(--muc);border-color:#FFF8EC}
+.nut:active{transform:scale(.97)}
+.nut:focus-visible{outline:3px solid #FFD67A;outline-offset:3px}
 .khuc{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   padding:30vh max(24px, env(safe-area-inset-right, 0px)) 24vh max(24px, env(safe-area-inset-left, 0px));text-align:center}
 .khuc + .khuc{min-height:115vh;min-height:115svh;padding-top:16vh}
@@ -340,6 +378,21 @@ const JS = `
   doMoc(); capNhat();
 
   /* ----- chữ chạy lên khi khúc vào vùng giữa màn hình, kéo ngược lên thì chạy lại ----- */
+  /* ----- hai nút cuối thiệp: xem lại từ đầu, hoặc đổi bản thư ----- */
+  var truyen = document.getElementById('truyen');
+  function lamLai(doiBan){
+    truyen.classList.add('mo-di');
+    setTimeout(function(){
+      if (doiBan) document.body.classList.toggle('doc-dai');
+      [].forEach.call(truyen.querySelectorAll('.hien'), function(el){ el.classList.remove('hien'); });
+      window.scrollTo(0, 0); doMoc(); capNhat();
+      truyen.classList.remove('mo-di');
+      setTimeout(function(){ khuc[0].classList.add('hien'); }, 350);
+    }, 460);
+  }
+  document.getElementById('doi-ban').addEventListener('click', function(){ lamLai(true); });
+  document.getElementById('doc-lai').addEventListener('click', function(){ lamLai(false); });
+
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(ds){
       ds.forEach(function(d){ if (!document.body.classList.contains('khoa')) d.target.classList.toggle('hien', d.isIntersecting); });
@@ -351,15 +404,15 @@ const JS = `
 })();
 `;
 
-const khucHtml = CAU_CHUYEN.map((k) => cau(k.doan).length === 1 ? `
+const khucHtml = CAU_CHUYEN.map((k, n) => `
   <section class="khuc">
     <div class="noi">
-      <p class="cau-lon len">${esc(k.doan)}</p>
-    </div>
-  </section>` : `
-  <section class="khuc">
-    <div class="noi">
-      <div class="la-thu len">${doanThu(k.doan, 1)}</div>
+      <div class="ban-ngan">
+        ${cau(k.doan).length === 1 && THU_NGAN[n + 1].join(' ') === k.doan ? `<p class="cau-lon len">${esc(k.doan)}</p>` : dongNgan(THU_NGAN[n + 1])}
+      </div>
+      <div class="ban-dai">
+        ${cau(k.doan).length === 1 ? `<p class="cau-lon len">${esc(k.doan)}</p>` : `<div class="la-thu len">${doanThu(k.doan, 1)}</div>`}
+      </div>
     </div>
   </section>`).join('\n');
 
@@ -393,9 +446,15 @@ const THAN = `<!-- ============================================================
 <main class="truyen" id="truyen" inert>
   <section class="khuc">
     <div class="noi-dau">
-      <div class="la-thu len">
-        <p class="goi">${esc(MO_DAU.goi)}</p>
-        ${doanThu(MO_DAU.doan, 1)}
+      <div class="ban-ngan">
+        <p class="goi len" style="--i:0">${esc(MO_DAU.goi)}</p>
+        ${dongNgan(THU_NGAN[0]).replace(/--i:(\d+)/g, (m, x) => `--i:${+x + 1}`)}
+      </div>
+      <div class="ban-dai">
+        <div class="la-thu len">
+          <p class="goi">${esc(MO_DAU.goi)}</p>
+          ${doanThu(MO_DAU.doan, 1)}
+        </div>
       </div>
       <p class="nhac len" style="--i:${cau(MO_DAU.doan).length + 2}">${esc(MO_DAU.nhac)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg>
@@ -414,6 +473,10 @@ ${khucHtml}
           <p class="ky len" style="--i:${LOI_CUOI.length + 1}">${esc(KY_TEN)}</p>
         </figcaption>
       </figure>
+      <div class="lua-chon len" style="--i:10">
+        <button type="button" class="nut nut-chinh" id="doi-ban"><span class="ban-ngan">${esc(NUT.dai)}</span><span class="ban-dai">${esc(NUT.ngan)}</span></button>
+        <button type="button" class="nut" id="doc-lai">${esc(NUT.lai)}</button>
+      </div>
     </div>
   </section>
 </main>

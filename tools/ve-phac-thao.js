@@ -17,7 +17,7 @@ const INK = '#3B4560';
 const GAI = { x: 425, y: 350, s: 1.12 }; // vị trí + cỡ cô gái trong tranh
 // Nét mặt: true = vẽ mắt, chân mày, mũi, môi theo ảnh owner gửi ngày 01/12.
 //          false = mặt cũ không vẽ mắt (chỉ má hồng và nụ cười nhỏ).
-const NET_MAT = true;
+const NET_MAT = false;
 const MT = { x: 250, y: 522 }; // mặt trời lặn, vừa chạm dãy núi bên trái
 
 /* ---------- số ngẫu nhiên có hạt giống (để lần nào vẽ cũng ra y hệt) ---------- */

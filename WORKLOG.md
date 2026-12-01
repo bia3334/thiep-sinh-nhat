@@ -33,7 +33,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 
 ## 3. Owner đã chốt, đừng tự ý đổi
 
-- Nét mặt: ngày 01/12 owner gửi ba ảnh chân dung và bảo "vẽ thử nét mặt", nên bỏ quy tắc cũ "không vẽ mắt". Đây là bản thử, owner chưa duyệt. Muốn quay về mặt cũ thì đặt `NET_MAT = false` đầu `tools/ve-phac-thao.js` rồi vẽ lại, làm lại GIF và dựng lại thiệp. Ảnh chân dung không đưa vào repo.
+- Cô gái không vẽ mắt, chỉ có má hồng và nụ cười nhỏ. Ngày 01/12 owner cho vẽ thử nét mặt theo ảnh chân dung, xem xong bảo "thôi để không mặt đi". Code vẽ mặt vẫn giữ, tắt bằng `NET_MAT = false` đầu `tools/ve-phac-thao.js`. Ảnh chân dung không đưa vào repo.
 - Tóc búi cao, mái thưa.
 - Trang phục: đầm vàng bơ theo ảnh owner gửi ngày 01/12 (thay váy lụa xanh viền ren). Cổ tim, thân ôm phủ ren thêu hoa nhỏ, một vai bèo nhún, vai kia dây mảnh thắt nơ xanh, chân váy xoè chữ A có lớp voan mỏng phủ ngoài, dài trên gối.
 - Một tay ôm đoá hoa, tay kia ôm bé thỏ bông Jellycat Franilla Luxe Bunny màu kem.
@@ -48,7 +48,9 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Cô ấy sẽ mở thiệp ngay tại La Mozza, nên màn cuối dùng cảnh 02.
 - Mật mã mở thiệp là 1314.
 - Xưng hô trên thiệp: "anh" với "em" (owner đổi ngày 01/12, thay cho "tui" với "bà").
-- Màn mở đầu ghi "Gửi Hoa," (owner bảo đổi từ "Gửi Vê"). Chữ thêu trên tai thỏ vẫn giữ "Tặng Vê" và "Minh Thư".
+- Màn mở đầu ghi "Gửi Thư," (owner đổi từ "Gửi Vê" sang "Gửi Hoa", rồi ngày 01/12 sang "Gửi Thư"). Tên tab: "Thiệp gửi Thư".
+- Tên ký dưới lời chúc: "Chồng em".
+- Thư có hai bản. Bản ngắn chỉ gồm những câu quan trọng, hiện mặc định. Bản dài là nguyên lá thư. Kéo tới cuối có hai nút: đổi sang bản kia, hoặc xem lại từ đầu. Chữ thêu trên tai thỏ vẫn giữ "Tặng Vê" và "Minh Thư".
 - Màn khoá: thay "Thiệp này có khoá" bằng nguyên câu "Hôm nay là 1 ngày đẹp trời anh rất thích em thấy thế nào" (ban đầu là "tui rất thích bà", đổi theo xưng hô mới). Ba chữ "thấy thế nào" là một phần của câu, không phải owner hỏi ý agent. Giữ nguyên từng chữ, không tách, không sửa, không nhận xét câu này khi owner không hỏi. Agent đã hiểu sai hai lần: lần đầu tách câu ra hai chỗ, lần sau cắt mất "thấy thế nào".
 - Cảnh 02: bàn và người phải cân đối. Bản bàn nhỏ bằng một phần tư người đã bị chê.
 - Lời cuối owner đề xuất: "Chúc mừng sinh nhật tình yêu đời mình". Agent có đưa bản nhẹ hơn ("người mình thương"), owner chưa chọn.
@@ -58,7 +60,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Thiệp kéo: câu trên màn khoá ngắt thành ba dòng (sau "đẹp trời" và sau "thích em") cho vừa màn hình.
 - Thiệp kéo: giữ dòng phụ "Nhập bốn số để mở thiệp" dưới bốn ô mật mã.
 - Cảnh 02: bộ bàn ghế phóng 1,7 lần (hằng `BAN`) để mặt bàn cao ngang hông cô gái, dù và bàn dời sang trái 32 đơn vị, cô gái dời sang trái 24 đơn vị (`gaiX` 306). Ghế bên phải bị mép tranh cắt một phần.
-- Thiệp kéo, cách bày lá thư: thêm "Gửi Hoa," trên đoạn đầu (owner chốt từ trước). Đoạn đầu ở màn mở đầu, bảy đoạn giữa mỗi đoạn một màn kéo, câu hỏi "Vậy em có muốn..." đứng riêng, chữ to, không có tờ thư phía sau. Đoạn cuối gắn vào tờ tranh: "Và điều quan trọng nhất của ngày hôm nay:" là dòng dẫn nhỏ, "chúc mừng sinh nhật em, / tình yêu của đời anh." viết tay hai dòng.
+- Thiệp kéo, cách bày lá thư: thêm "Gửi Thư," trên đoạn đầu. Đoạn đầu ở màn mở đầu, bảy đoạn giữa mỗi đoạn một màn kéo, câu hỏi "Vậy em có muốn..." đứng riêng, chữ to, không có tờ thư phía sau. Đoạn cuối gắn vào tờ tranh: "Và điều quan trọng nhất của ngày hôm nay:" là dòng dẫn nhỏ, "chúc mừng sinh nhật em, / tình yêu của đời anh." viết tay hai dòng.
 - Thiệp kéo: mỗi đoạn nằm trên một tờ thư mờ (nền kem trong, làm nhoè trời phía sau) để đọc rõ trên mọi màu trời. Câu trong đoạn hiện ra lần lượt. Bỏ năm nhãn thời điểm (Bình minh, Buổi sáng...) vì không khớp nội dung thư.
 - Thiệp kéo: giữ nguyên chữ của owner, kể cả "kỉ niệm" viết i và dấu ngoặc thẳng quanh "một đời một kiếp". Không nhận xét hay góp ý nội dung thư khi owner không hỏi.
 - Thiệp kéo: cô gái chỉ hiện ở màn cuối. Đoạn kéo chỉ có đồi thông, LangBiang, nhà thờ vẽ dạng bóng đổ. Mặt trời mọc bên phải, lặn bên trái cho khớp tờ tranh.
@@ -66,7 +68,9 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Trái và phải của tai thỏ tính theo hướng người xem tranh.
 - Đầm vàng: bèo nhún đặt ở vai bên phải tranh, dây mảnh có nơ ở vai bên trái tranh, giữ đúng như ảnh mẫu. Vì bó hoa nằm bên phải nên bèo nhún bị bó hoa che gần hết. Nếu owner muốn thấy bèo nhún thì lật đầm (bèo sang vai bên trái tranh, nơ bị che).
 - Đầm vàng: màu nền `#F7EBB4`, nơ `#4A6FB0`, lấy theo ảnh. Ren thêu vẽ thành các bông năm cánh nhỏ màu kem, không vẽ chi tiết hoa văn thật.
-- Nét mặt (vẽ ở `netMat()` và `mat()`): mắt nâu sẫm, mí trên đậm hơi hất ở đuôi, chân mày ngang mảnh nằm dưới mái thưa, mũi một nét cong, môi đầy màu hồng san hô hơi mỉm, má hồng dưới mắt. Giữ nét vẽ tay như phần còn lại của tranh, không vẽ giống ảnh chụp. Màu tóc giữ như cũ, chưa chỉnh theo ảnh.
+- Nét mặt khi bật `NET_MAT` (vẽ ở `netMat()` và `mat()`): mắt nâu sẫm, mí trên đậm, chân mày ngang mảnh dưới mái thưa, mũi một nét cong, môi hồng san hô. Hiện đang tắt.
+- Bản ngắn (`THU_NGAN`): agent tự nhặt câu, owner chưa duyệt. Mỗi màn hai, ba câu lấy nguyên văn từ đoạn tương ứng, chỉ viết hoa chữ đầu dòng. "21/10." và "1314" hiện to bằng chữ viết tay. Câu hỏi "Vậy em có muốn..." giống bản dài. Bản ngắn hiện chữ to trên trời, không có tờ thư.
+- Hai nút cuối thiệp: owner nói "chọn lại hoặc đọc bản dài", agent hiểu "chọn lại" là xem lại từ đầu. Nút chính "Đọc thư đầy đủ" (ở bản dài thì thành "Đọc bản ngắn"), nút phụ "Xem lại từ đầu". Bấm nút nào thì trang mờ đi, về đầu, rồi hiện lại từ màn mở đầu.
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -75,7 +79,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 ## 5. Việc còn mở
 
 1. Chờ owner xem lại cảnh 02 sau khi phóng bàn ghế cho cân với người.
-2. Chờ owner xem lá thư trên thiệp. Còn thiếu tên ký (`KY_TEN` đang là chữ giữ chỗ).
+2. Chờ owner duyệt các câu agent nhặt cho bản ngắn.
 3. Agent chưa xem được GIF chạy liên tục, chỉ so được từng khung. Độ mượt do owner kiểm tra. Tương tự, thiệp kéo mới được chụp từng mốc ở cỡ 390x844, chưa thử trên điện thoại thật.
 4. Chưa chốt cách đưa thiệp tới tay cô ấy (đường dẫn nào, mã QR hay gửi tin nhắn). Mật mã chỉ kiểm tra ngay trên trang nên không phải là bảo mật thật.
 
@@ -154,3 +158,4 @@ Những điều dễ vấp:
 | 01/12 | Đổi xưng hô sang anh với em. Thay váy lụa xanh bằng đầm vàng bơ theo ảnh owner gửi, làm lại hai GIF |
 | 01/12 | Đưa nguyên văn lá thư của owner vào thiệp kéo: tám màn thư, câu hỏi đứng riêng, lời chúc cuối trên tờ tranh |
 | 01/12 | Vẽ thử nét mặt cô gái theo ảnh owner gửi (mắt, chân mày, mũi, môi), có công tắc `NET_MAT` để quay về mặt cũ. Làm lại hai GIF |
+| 01/12 | Tắt nét mặt theo ý owner. Thư làm hai bản, bản ngắn mặc định, hai nút cuối thiệp. Đổi thành "Gửi Thư", ký "Chồng em". Làm lại hai GIF |
