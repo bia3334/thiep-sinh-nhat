@@ -20,29 +20,39 @@ const MAT_MA = '1314';
 const TIEU_DE_TAB = 'Thiệp gửi Hoa';
 // Màn khoá: câu của owner, giữ nguyên từng chữ, chỉ ngắt dòng cho vừa màn hình. Bốn ô mật mã nằm ngay dưới.
 const KHOA = { tieuDe: ['Hôm nay là 1 ngày đẹp trời', 'anh rất thích em', 'thấy thế nào'], phu: 'Nhập bốn số để mở thiệp' };
-const MO_DAU = {
-  goi: 'Gửi Hoa,',
-  dong: ['[Một câu mở đầu, ví dụ: anh có chuyện này muốn kể em nghe.]'],
-  nhac: 'Kéo xuống nha',
-};
-// Mỗi khoảnh khắc: "luc" là nhãn thời điểm trong ngày, "dong" là các dòng chữ chạy lên lần lượt.
-const CAU_CHUYEN = [
-  { luc: 'Bình minh', dong: ['[Lần đầu anh gặp em: ở đâu, hôm đó thế nào.]'] },
-  { luc: 'Buổi sáng', dong: ['[Một điều nhỏ ở em mà anh để ý từ sớm.]'] },
-  { luc: 'Giữa trưa', dong: ['[Một kỷ niệm vui của hai đứa.]'] },
-  { luc: 'Xế chiều', dong: ['[Lúc anh nhận ra anh thích em.]'] },
-  { luc: 'Hoàng hôn', dong: ['[Khúc cuối trước tờ tranh: một câu chốt.]'] },
+// LÁ THƯ: nguyên văn của owner, mỗi phần tử là một đoạn. Không sửa chữ nào.
+// Đoạn đầu nằm ở màn mở đầu, đoạn cuối gắn vào tờ tranh, các đoạn giữa mỗi đoạn một màn kéo.
+// Trong một đoạn, từng câu hiện ra lần lượt.
+const THU = [
+  'Đôi lúc anh tự hỏi, kỉ niệm rốt cuộc là gì, mà mỗi lần nhắc đến, lòng người vừa thấy hạnh phúc lại vừa thấy đau. Anh nghĩ cả hai ta đều từng có những kỉ niệm đẹp, và cũng đều từng mang những vết thương từ những người đã cũ.',
+  'Anh không biết mình bắt đầu có tình cảm với em từ khi nào. Nhưng anh vẫn nhớ rõ một ngày: 21/10. Hôm ấy em kể anh nghe câu chuyện của em, và anh nhìn thấy nỗi buồn trong mắt em. Trong lòng anh chợt dâng lên một cảm giác rất lạ. Cũng chính hôm ấy, anh trải lòng với em về câu chuyện của riêng mình. Sau cuộc trò chuyện đó, anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.',
+  'Em có tin vào duyên số không? Với anh, những chuyện xảy ra sau ngày hôm ấy giống như những chất xúc tác, cứ từng chút một đưa anh lại gần em hơn.',
+  'Anh nhớ có lần em nói, chồng tương lai của em phải là một người giỏi giang. Vậy thì hôm nay, anh xin phép được nộp đơn ứng tuyển vào vị trí ấy. Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.',
+  'Anh cũng nhớ chuyện người ta không bói ra được khi nào em gặp chồng. Em biết vì sao không? Vì chúng mình đã gặp nhau từ rất lâu rồi. Thầy bói chỉ mải xem những chuyện chưa xảy ra, mà quên mất phải nhìn lại những chuyện đã xảy ra.',
+  'Em từng hỏi anh, vì sao anh yêu em. Thật lòng, anh cũng không biết nữa. Có những người rất thích ăn chuối, nhưng lại chẳng thích kem chuối, bánh chuối hay bất cứ món gì làm từ chuối. Họ chỉ thích đúng trái chuối, nguyên vẹn như nó vốn là. Anh nghĩ tình yêu cũng vậy. Anh yêu em vì em là em, chẳng vì điều gì khác.',
+  'Anh nghĩ đã đến lúc mình gác lại những kỉ niệm cũ, để cùng nhau viết tiếp những kỉ niệm của riêng hai đứa mình. Con số 1314 em nhập lúc đầu, đọc là yī sān yī sì (一三一四), nghe gần giống yī shēng yī shì (一生一世), nghĩa là "một đời một kiếp". Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.',
+  'Vậy em có muốn cùng anh đồng hành qua quãng đời phía trước không?',
+  'Và điều quan trọng nhất của ngày hôm nay: chúc mừng sinh nhật em, tình yêu của đời anh.',
 ];
-const LOI_CUOI = ['Chúc mừng sinh nhật,', 'tình yêu đời mình.'];
+const cau = (doan) => doan.split(/(?<=[.?!])\s+(?=\S)/); // tách đoạn thành từng câu, giữ nguyên chữ
+
+const MO_DAU = { goi: 'Gửi Hoa,', doan: THU[0], nhac: 'Kéo xuống nha' };
+// Mỗi màn kéo là một đoạn thư. Đoạn chỉ có một câu thì hiện to ở giữa trời, không nằm trên tờ thư.
+const CAU_CHUYEN = THU.slice(1, -1).map((doan) => ({ doan }));
+// Đoạn cuối gắn vào tờ tranh: một dòng dẫn nhỏ, rồi lời chúc viết tay ngắt làm hai dòng.
+const LOI_DAN = 'Và điều quan trọng nhất của ngày hôm nay:';
+const LOI_CUOI = ['chúc mừng sinh nhật em,', 'tình yêu của đời anh.'];
+if (`${LOI_DAN} ${LOI_CUOI.join(' ')}` !== THU[THU.length - 1]) throw new Error('Lời trên tờ tranh phải khớp nguyên văn đoạn cuối của lá thư.');
 const KY_TEN = '[Tên người gửi]';
 const GIF_CUOI = 'phac-thao-la-mozza'; // tên file GIF ở gốc repo, không kèm đuôi
 const MO_TA_GIF = 'Tranh vẽ có gió: cô gái búi tóc mặc đầm vàng bơ cổ tim có nơ xanh trên vai, một tay ôm đoá hoa xanh trắng, tay kia ôm bé thỏ bông, đứng trong sân vườn quán La Mozza lúc hoàng hôn';
 
 /* ---------- BẢNG MÀU THEO THỜI ĐIỂM ----------
-   Mỗi mốc ứng với một màn (mở đầu, 5 khoảnh khắc, màn cuối), trình duyệt tự pha màu giữa hai mốc.
+   Bảy mốc gốc đi từ rạng đông tới hoàng hôn. Script tự chia đều chúng cho số màn thật
+   (màn mở đầu, các đoạn thư, màn cuối), trình duyệt pha màu giữa hai màn liền nhau.
    t: trời từ đỉnh xuống chân trời, d: ba lớp đồi từ xa tới gần, mt: mặt trời, may: mây, suong: độ dày sương.
    Mốc cuối lấy theo trời của cảnh La Mozza để nối với tờ tranh. */
-const MAU = [
+const MOC_MAU = [
   { t: ['#6E7BB0', '#C9A9C4', '#FBD0B4'], d: ['#9C97C2', '#757BA8', '#4E5886'], mt: '#FFE9C4', may: '#F6D9DC', suong: 0.9 },
   { t: ['#8FA3D6', '#F4BFB4', '#FFE3B5'], d: ['#B2A7C9', '#8389AE', '#55628A'], mt: '#FFE2A8', may: '#FFE4D6', suong: 0.7 },
   { t: ['#79B2E6', '#BFDFF6', '#F6F2DA'], d: ['#A7C4DA', '#7DA890', '#487A5C'], mt: '#FFF3C4', may: '#FFFFFF', suong: 0.25 },
@@ -51,7 +61,19 @@ const MAU = [
   { t: ['#8A86C6', '#F3A58F', '#FFCB70'], d: ['#A587AE', '#735C88', '#43365C'], mt: '#FFD67A', may: '#FFC9A8', suong: 0.2 },
   { t: ['#7C86C4', '#F0A09A', '#FFD27A'], d: ['#9A7FA8', '#6A5580', '#3C3152'], mt: '#FFE08A', may: '#F7B7A6', suong: 0.25 },
 ];
-if (MAU.length !== CAU_CHUYEN.length + 2) throw new Error('Số mốc màu phải bằng số khoảnh khắc cộng 2 (mở đầu và màn cuối).');
+const hexPha = (a, b, k) => '#' + [1, 3, 5].map((o) => {
+  const x = parseInt(a.slice(o, o + 2), 16), y = parseInt(b.slice(o, o + 2), 16);
+  return Math.round(x + (y - x) * k).toString(16).padStart(2, '0');
+}).join('');
+const SO_MAN = CAU_CHUYEN.length + 2;
+const MAU = Array.from({ length: SO_MAN }, (_, i) => {
+  const x = i / (SO_MAN - 1) * (MOC_MAU.length - 1), i0 = Math.min(Math.floor(x), MOC_MAU.length - 2), k = x - i0;
+  const A = MOC_MAU[i0], B = MOC_MAU[i0 + 1];
+  return {
+    t: A.t.map((c, j) => hexPha(c, B.t[j], k)), d: A.d.map((c, j) => hexPha(c, B.d[j], k)),
+    mt: hexPha(A.mt, B.mt, k), may: hexPha(A.may, B.may, k), suong: +(A.suong + (B.suong - A.suong) * k).toFixed(3),
+  };
+});
 
 /* ---------- vẽ dãy đồi Đà Lạt (bóng đổ, không viền) ---------- */
 let seed = 20261124;
@@ -127,6 +149,8 @@ function veDoi() {
 /* ---------- trang ---------- */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dongChu = (arr, lop = 'dong-chu', batDau = 0) => arr.map((s, i) => `<p class="${lop} len" style="--i:${batDau + i}">${esc(s)}</p>`).join('\n      ');
+// một đoạn thư: các câu nằm liền nhau như đoạn văn, câu nào tới lượt thì hiện ra
+const doanThu = (doan, batDau = 0) => `<p class="doan">${cau(doan).map((c, i) => `<span class="cau len" style="--i:${batDau + i}">${esc(c)}</span>`).join(' ')}</p>`;
 
 const root = path.join(__dirname, '..');
 const gifPath = path.join(root, GIF_CUOI + '.gif');
@@ -171,9 +195,19 @@ p{margin:0}
 .truyen{position:relative;z-index:1;width:var(--cot);margin:0 auto}
 .khuc{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   padding:30vh max(24px, env(safe-area-inset-right, 0px)) 24vh max(24px, env(safe-area-inset-left, 0px));text-align:center}
-.khuc + .khuc{min-height:115vh;min-height:115svh;padding-top:37vh}
+.khuc + .khuc{min-height:115vh;min-height:115svh;padding-top:16vh}
+.khuc:first-child{padding-top:12vh}
 .luc{font-family:var(--chu);font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;opacity:.85}
-.goi{font-family:var(--chu-tay);font-weight:700;font-size:clamp(2.2rem,10vw,3rem);line-height:1.15;margin-bottom:12px}
+.goi{font-family:var(--chu-tay);font-weight:700;font-size:clamp(1.9rem,8.6vw,2.5rem);line-height:1.15;margin-bottom:10px}
+/* tờ thư: lớp giấy mờ để chữ đọc rõ dù trời và đồi phía sau đổi màu */
+.la-thu{width:100%;max-width:27em;text-align:left;padding:20px 22px 22px;border-radius:14px;
+  background:rgba(255,251,243,.62);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  box-shadow:0 14px 34px -20px rgba(30,24,50,.5),0 0 0 1px rgba(255,255,255,.35) inset}
+.doan{font-size:clamp(1.04rem,4.4vw,1.18rem);line-height:1.68;text-wrap:pretty;word-break:keep-all} /* keep-all: cụm chữ Hán như 一三一四 không bị ngắt giữa dòng */
+.cau.len{transform:none;transition:opacity 1s ease;transition-delay:calc(.35s + var(--i,0) * .32s)}
+.cau-lon{font-style:italic;font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.4;max-width:15em;text-wrap:balance;
+  text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8);margin-top:10vh}
+.loi-dan{font-style:italic;font-size:1rem;color:#5A6478;margin-bottom:6px}
 .dong-chu{font-style:italic;font-size:clamp(1.3rem,5.6vw,1.65rem);line-height:1.45;max-width:17em;text-wrap:balance}
 .dong-chu + .dong-chu{margin-top:.55em}
 .luc,.goi,.dong-chu,.nhac{text-shadow:0 0 14px rgba(255,247,232,.9),0 0 3px rgba(255,247,232,.7)}
@@ -317,11 +351,15 @@ const JS = `
 })();
 `;
 
-const khucHtml = CAU_CHUYEN.map((k) => `
+const khucHtml = CAU_CHUYEN.map((k) => cau(k.doan).length === 1 ? `
   <section class="khuc">
     <div class="noi">
-      <p class="luc len" style="--i:0">${esc(k.luc)}</p>
-      ${dongChu(k.dong, 'dong-chu', 1)}
+      <p class="cau-lon len">${esc(k.doan)}</p>
+    </div>
+  </section>` : `
+  <section class="khuc">
+    <div class="noi">
+      <div class="la-thu len">${doanThu(k.doan, 1)}</div>
     </div>
   </section>`).join('\n');
 
@@ -355,9 +393,11 @@ const THAN = `<!-- ============================================================
 <main class="truyen" id="truyen" inert>
   <section class="khuc">
     <div class="noi-dau">
-      <p class="goi len" style="--i:0">${esc(MO_DAU.goi)}</p>
-      ${dongChu(MO_DAU.dong, 'dong-chu', 1)}
-      <p class="nhac len" style="--i:${MO_DAU.dong.length + 2}">${esc(MO_DAU.nhac)}
+      <div class="la-thu len">
+        <p class="goi">${esc(MO_DAU.goi)}</p>
+        ${doanThu(MO_DAU.doan, 1)}
+      </div>
+      <p class="nhac len" style="--i:${cau(MO_DAU.doan).length + 2}">${esc(MO_DAU.nhac)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg>
       </p>
     </div>
@@ -369,8 +409,9 @@ ${khucHtml}
       <figure class="to-giay len">
         <img src="data:image/gif;base64,${gifB64}" width="540" height="768" alt="${esc(MO_TA_GIF)}">
         <figcaption>
-          ${dongChu(LOI_CUOI, 'loi-cuoi', 0)}
-          <p class="ky len" style="--i:${LOI_CUOI.length}">${esc(KY_TEN)}</p>
+          <p class="loi-dan len" style="--i:0">${esc(LOI_DAN)}</p>
+          ${dongChu(LOI_CUOI, 'loi-cuoi', 1)}
+          <p class="ky len" style="--i:${LOI_CUOI.length + 1}">${esc(KY_TEN)}</p>
         </figcaption>
       </figure>
     </div>

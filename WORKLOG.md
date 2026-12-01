@@ -10,7 +10,7 @@ Repo này (`bia3334/thiep-sinh-nhat`) là một dự án riêng, KHÔNG thuộc 
 
 - Owner muốn làm một tấm thiệp sinh nhật.
 - Thiệp vừa là lời chúc sinh nhật vừa là lời tỏ tình.
-- Đã có bản khung thiệp kéo (`thiep.html`), lời còn là chữ giữ chỗ trong ngoặc vuông. Chưa có kỷ niệm thật, chưa chốt lời chúc cuối và tên ký.
+- Thiệp kéo (`thiep.html`) đã có lá thư thật của owner (gửi ngày 01/12). Còn thiếu tên ký dưới lời chúc.
 - Nhân vật: một cô gái (vẽ theo ảnh owner gửi trong chat) đứng giữa cảnh Đà Lạt, một tay ôm đoá hoa, tay kia ôm bé thỏ bông.
 
 ## 2. Hiện có gì
@@ -55,10 +55,12 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 
 ## 4. Agent tự chọn, owner chưa xác nhận
 
-- Thiệp kéo: câu trên màn khoá ngắt thành ba dòng (sau "đẹp trời" và sau "thích bà") cho vừa màn hình. Vì lời tỏ tình đã nằm ở màn khoá, khúc Hoàng hôn trở lại là chữ giữ chỗ.
-- Thiệp kéo: giữ dòng phụ "Nhập bốn số để mở thiệp" dưới bốn ô mật mã. Chữ giữ chỗ còn lại viết theo giọng "anh" với "em".
+- Thiệp kéo: câu trên màn khoá ngắt thành ba dòng (sau "đẹp trời" và sau "thích em") cho vừa màn hình.
+- Thiệp kéo: giữ dòng phụ "Nhập bốn số để mở thiệp" dưới bốn ô mật mã.
 - Cảnh 02: bộ bàn ghế phóng 1,7 lần (hằng `BAN`) để mặt bàn cao ngang hông cô gái, dù và bàn dời sang trái 32 đơn vị, cô gái dời sang trái 24 đơn vị (`gaiX` 306). Ghế bên phải bị mép tranh cắt một phần.
-- Thiệp kéo: năm nhãn thời điểm (Bình minh, Buổi sáng, Giữa trưa, Xế chiều, Hoàng hôn), lời tỏ tình nằm ở khúc Hoàng hôn, tách khỏi lời chúc ở tờ tranh cuối.
+- Thiệp kéo, cách bày lá thư: thêm "Gửi Hoa," trên đoạn đầu (owner chốt từ trước). Đoạn đầu ở màn mở đầu, bảy đoạn giữa mỗi đoạn một màn kéo, câu hỏi "Vậy em có muốn..." đứng riêng, chữ to, không có tờ thư phía sau. Đoạn cuối gắn vào tờ tranh: "Và điều quan trọng nhất của ngày hôm nay:" là dòng dẫn nhỏ, "chúc mừng sinh nhật em, / tình yêu của đời anh." viết tay hai dòng.
+- Thiệp kéo: mỗi đoạn nằm trên một tờ thư mờ (nền kem trong, làm nhoè trời phía sau) để đọc rõ trên mọi màu trời. Câu trong đoạn hiện ra lần lượt. Bỏ năm nhãn thời điểm (Bình minh, Buổi sáng...) vì không khớp nội dung thư.
+- Thiệp kéo: giữ nguyên chữ của owner, kể cả "kỉ niệm" viết i và dấu ngoặc thẳng quanh "một đời một kiếp". Không nhận xét hay góp ý nội dung thư khi owner không hỏi.
 - Thiệp kéo: cô gái chỉ hiện ở màn cuối. Đoạn kéo chỉ có đồi thông, LangBiang, nhà thờ vẽ dạng bóng đổ. Mặt trời mọc bên phải, lặn bên trái cho khớp tờ tranh.
 - Thiệp kéo: màn khoá dùng bàn phím số tự vẽ, không có nút "đồng ý" ở cuối để câu trả lời dành cho lúc gặp mặt.
 - Trái và phải của tai thỏ tính theo hướng người xem tranh.
@@ -72,7 +74,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 ## 5. Việc còn mở
 
 1. Chờ owner xem lại cảnh 02 sau khi phóng bàn ghế cho cân với người.
-2. Điền lời thật vào thiệp kéo. Owner chưa nghĩ ra kỷ niệm. Cần: câu mở đầu, năm khúc từ Bình minh tới Hoàng hôn, chọn lời chúc cuối, tên ký.
+2. Chờ owner xem lá thư trên thiệp. Còn thiếu tên ký (`KY_TEN` đang là chữ giữ chỗ).
 3. Agent chưa xem được GIF chạy liên tục, chỉ so được từng khung. Độ mượt do owner kiểm tra. Tương tự, thiệp kéo mới được chụp từng mốc ở cỡ 390x844, chưa thử trên điện thoại thật.
 4. Chưa chốt cách đưa thiệp tới tay cô ấy (đường dẫn nào, mã QR hay gửi tin nhắn). Mật mã chỉ kiểm tra ngay trên trang nên không phải là bảo mật thật.
 
@@ -89,9 +91,10 @@ node tools/dung-thiep.js                            # dựng lại thiep.html (c
 
 Thiệp kéo (`tools/dung-thiep.js`):
 
-- Sửa lời ở khối "NỘI DUNG" đầu file: `MAT_MA`, `MO_DAU`, `CAU_CHUYEN`, `LOI_CUOI`, `KY_TEN`. Mỗi khoảnh khắc có thể có nhiều dòng, các dòng chạy lên lần lượt.
-- Bảng `MAU` có đúng một mốc màu cho mỗi màn (mở đầu, từng khoảnh khắc, màn cuối). Thêm hay bớt khoảnh khắc thì thêm hay bớt một mốc, script sẽ báo lỗi nếu lệch.
-- Đường đi mặt trời được chỉnh để không đè lên chữ: chữ nằm quanh 30% chiều cao màn hình. Đổi vị trí chữ thì chụp lại từng khúc để soi.
+- Sửa lời ở khối "NỘI DUNG" đầu file. Lá thư nằm ở mảng `THU`, mỗi phần tử một đoạn. `LOI_DAN` và `LOI_CUOI` phải ghép lại đúng bằng đoạn cuối của `THU`, script báo lỗi nếu lệch. Câu được tách tự động sau dấu chấm, chấm hỏi, chấm than.
+- Màu trời: bảy mốc gốc ở `MOC_MAU`, script tự chia đều cho số màn thật. Thêm hay bớt đoạn thư không cần sửa bảng màu.
+- Mặt trời đi sau tờ thư nên không làm chữ khó đọc. Đoạn một câu không có tờ thư, đổi vị trí của nó thì chụp lại để soi.
+- `.doan` dùng `word-break: keep-all` để cụm chữ Hán (一三一四, 一生一世) không bị ngắt giữa dòng.
 - Làm lại GIF cảnh 02 xong phải chạy lại `dung-thiep.js` vì GIF được nhúng thẳng vào `thiep.html`.
 
 Những điều dễ vấp:
@@ -148,3 +151,4 @@ Những điều dễ vấp:
 | 24/11 | Màn khoá ghi nguyên câu của owner, bỏ cách tách câu ra hai chỗ |
 | 24/11 | Màn khoá: bổ sung "thấy thế nào" cho đủ câu của owner |
 | 01/12 | Đổi xưng hô sang anh với em. Thay váy lụa xanh bằng đầm vàng bơ theo ảnh owner gửi, làm lại hai GIF |
+| 01/12 | Đưa nguyên văn lá thư của owner vào thiệp kéo: tám màn thư, câu hỏi đứng riêng, lời chúc cuối trên tờ tranh |
