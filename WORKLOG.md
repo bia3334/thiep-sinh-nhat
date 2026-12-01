@@ -1,6 +1,6 @@
 # Nhật ký làm việc: thiệp sinh nhật Đà Lạt
 
-Cập nhật lần cuối: 24/11/2026.
+Cập nhật lần cuối: 01/12/2026.
 
 Phiên mới hãy đọc hết file này trước khi làm tiếp.
 
@@ -34,7 +34,8 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 ## 3. Owner đã chốt, đừng tự ý đổi
 
 - Cô gái không vẽ mắt. Hiện có má hồng và nụ cười nhỏ.
-- Tóc búi cao, mái thưa. Váy lụa xanh viền ren (phương án váy bạc hà đã bị loại và xoá).
+- Tóc búi cao, mái thưa.
+- Trang phục: đầm vàng bơ theo ảnh owner gửi ngày 01/12 (thay váy lụa xanh viền ren). Cổ tim, thân ôm phủ ren thêu hoa nhỏ, một vai bèo nhún, vai kia dây mảnh thắt nơ xanh, chân váy xoè chữ A có lớp voan mỏng phủ ngoài, dài trên gối.
 - Một tay ôm đoá hoa, tay kia ôm bé thỏ bông Jellycat Franilla Luxe Bunny màu kem.
 - Trong bó hoa không có gấu bông.
 - Bé thỏ phải mềm và tròn. Bản viền lông chỏm nhọn với nét lông sẫm trên mặt bị chê "đáng sợ".
@@ -46,21 +47,23 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Thiệp là một câu chuyện kéo dọc: mỗi lần kéo xuống một khoảnh khắc chạy lên, trời đổi từ bình minh sang hoàng hôn, lời cuối gắn với GIF. Đây là ý của owner.
 - Cô ấy sẽ mở thiệp ngay tại La Mozza, nên màn cuối dùng cảnh 02.
 - Mật mã mở thiệp là 1314.
-- Xưng hô thường ngày của hai người: "tui" với "bà", hoặc "mình" với "bạn".
+- Xưng hô trên thiệp: "anh" với "em" (owner đổi ngày 01/12, thay cho "tui" với "bà").
 - Màn mở đầu ghi "Gửi Hoa," (owner bảo đổi từ "Gửi Vê"). Chữ thêu trên tai thỏ vẫn giữ "Tặng Vê" và "Minh Thư".
-- Màn khoá: thay "Thiệp này có khoá" bằng nguyên câu "Hôm nay là 1 ngày đẹp trời tui rất thích bà thấy thế nào". Ba chữ "thấy thế nào" là một phần của câu, không phải owner hỏi ý agent. Giữ nguyên từng chữ, không tách, không sửa, không nhận xét câu này khi owner không hỏi. Agent đã hiểu sai hai lần: lần đầu tách câu ra hai chỗ, lần sau cắt mất "thấy thế nào".
+- Màn khoá: thay "Thiệp này có khoá" bằng nguyên câu "Hôm nay là 1 ngày đẹp trời anh rất thích em thấy thế nào" (ban đầu là "tui rất thích bà", đổi theo xưng hô mới). Ba chữ "thấy thế nào" là một phần của câu, không phải owner hỏi ý agent. Giữ nguyên từng chữ, không tách, không sửa, không nhận xét câu này khi owner không hỏi. Agent đã hiểu sai hai lần: lần đầu tách câu ra hai chỗ, lần sau cắt mất "thấy thế nào".
 - Cảnh 02: bàn và người phải cân đối. Bản bàn nhỏ bằng một phần tư người đã bị chê.
 - Lời cuối owner đề xuất: "Chúc mừng sinh nhật tình yêu đời mình". Agent có đưa bản nhẹ hơn ("người mình thương"), owner chưa chọn.
 
 ## 4. Agent tự chọn, owner chưa xác nhận
 
 - Thiệp kéo: câu trên màn khoá ngắt thành ba dòng (sau "đẹp trời" và sau "thích bà") cho vừa màn hình. Vì lời tỏ tình đã nằm ở màn khoá, khúc Hoàng hôn trở lại là chữ giữ chỗ.
-- Thiệp kéo: giữ dòng phụ "Nhập bốn số để mở thiệp" dưới bốn ô mật mã. Chữ giữ chỗ còn lại viết theo giọng "tui" với "bà".
+- Thiệp kéo: giữ dòng phụ "Nhập bốn số để mở thiệp" dưới bốn ô mật mã. Chữ giữ chỗ còn lại viết theo giọng "anh" với "em".
 - Cảnh 02: bộ bàn ghế phóng 1,7 lần (hằng `BAN`) để mặt bàn cao ngang hông cô gái, dù và bàn dời sang trái 32 đơn vị, cô gái dời sang trái 24 đơn vị (`gaiX` 306). Ghế bên phải bị mép tranh cắt một phần.
 - Thiệp kéo: năm nhãn thời điểm (Bình minh, Buổi sáng, Giữa trưa, Xế chiều, Hoàng hôn), lời tỏ tình nằm ở khúc Hoàng hôn, tách khỏi lời chúc ở tờ tranh cuối.
 - Thiệp kéo: cô gái chỉ hiện ở màn cuối. Đoạn kéo chỉ có đồi thông, LangBiang, nhà thờ vẽ dạng bóng đổ. Mặt trời mọc bên phải, lặn bên trái cho khớp tờ tranh.
 - Thiệp kéo: màn khoá dùng bàn phím số tự vẽ, không có nút "đồng ý" ở cuối để câu trả lời dành cho lúc gặp mặt.
 - Trái và phải của tai thỏ tính theo hướng người xem tranh.
+- Đầm vàng: bèo nhún đặt ở vai bên phải tranh, dây mảnh có nơ ở vai bên trái tranh, giữ đúng như ảnh mẫu. Vì bó hoa nằm bên phải nên bèo nhún bị bó hoa che gần hết. Nếu owner muốn thấy bèo nhún thì lật đầm (bèo sang vai bên trái tranh, nơ bị che).
+- Đầm vàng: màu nền `#F7EBB4`, nơ `#4A6FB0`, lấy theo ảnh. Ren thêu vẽ thành các bông năm cánh nhỏ màu kem, không vẽ chi tiết hoa văn thật.
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -96,6 +99,7 @@ Những điều dễ vấp:
 - Mỗi cảnh khai trong hằng `CANH` (hàm vẽ, vị trí cô gái `gaiX`, lớp phủ màu, chữ đi kèm). Cô gái, bó hoa, thỏ dùng chung cho mọi cảnh: `coGai()`, `boHoa()`, `thoSau()` và `thoTruoc()`.
 - Bộ bàn ghế cảnh 02 vẽ ở cỡ gốc quanh điểm (716, 1194) rồi phóng bằng hằng `BAN` (`x`, `y` là chỗ chân bàn chạm đất, `k` là độ phóng). Muốn bàn to nhỏ hay xa gần thì sửa `BAN`, đừng sửa toạ độ trong `banAn()` và `gheSat()`.
 - Hạt giống ngẫu nhiên được đặt lại trước mỗi cảnh. Thêm một lời gọi `R()` vào hàm dùng chung sẽ làm xê dịch cây cỏ của cả hai cảnh. Tham số chỉ dành cho chuyển động thì dùng `R2()`.
+- Đầm vẽ ở `vayVang()`, bèo nhún vai ở `beoVai()` vẽ sau cánh tay phải. Màu đầm và nơ nằm ở hằng `DAM`. Hai hàm này không gọi `R()`.
 - Thứ tự vẽ quyết định cái gì che cái gì. Lỗi từng gặp: cánh tay vẽ trước váy nên bị váy che mất. Thỏ vẽ hai lớp vì cánh tay nằm xen giữa.
 - Chuyển động: bọc hình bằng `lac(hình, ox, oy, biênĐộ, lệchPha)`. Vật mọc từ dưới lên dùng biên độ dương, vật rủ từ trên xuống (tai thỏ, ruy băng, tóc) dùng biên độ âm thì cùng tạt về bên phải. Chu kỳ chỉ 4 giây hoặc 2 giây để GIF lặp liền mạch.
 - Chuyển động chỉ chạy khi thẻ `<svg>` có lớp `dong`. Trang HTML để tĩnh vì bộ lọc làm rung nét và hạt giấy phủ cả tranh, vẽ lại mỗi khung hình sẽ nặng máy.
@@ -143,3 +147,4 @@ Những điều dễ vấp:
 | 24/11 | Thiệp kéo: đổi thành "Gửi Hoa", màn khoá ghi "Hôm nay là", đưa câu của owner vào lời mở đầu và lời tỏ tình. Cảnh 02: phóng bàn ghế cho cân với người, làm lại GIF |
 | 24/11 | Màn khoá ghi nguyên câu của owner, bỏ cách tách câu ra hai chỗ |
 | 24/11 | Màn khoá: bổ sung "thấy thế nào" cho đủ câu của owner |
+| 01/12 | Đổi xưng hô sang anh với em. Thay váy lụa xanh bằng đầm vàng bơ theo ảnh owner gửi, làm lại hai GIF |

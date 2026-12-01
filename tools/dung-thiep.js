@@ -19,24 +19,24 @@ const path = require('path');
 const MAT_MA = '1314';
 const TIEU_DE_TAB = 'Thiệp gửi Hoa';
 // Màn khoá: câu của owner, giữ nguyên từng chữ, chỉ ngắt dòng cho vừa màn hình. Bốn ô mật mã nằm ngay dưới.
-const KHOA = { tieuDe: ['Hôm nay là 1 ngày đẹp trời', 'tui rất thích bà', 'thấy thế nào'], phu: 'Nhập bốn số để mở thiệp' };
+const KHOA = { tieuDe: ['Hôm nay là 1 ngày đẹp trời', 'anh rất thích em', 'thấy thế nào'], phu: 'Nhập bốn số để mở thiệp' };
 const MO_DAU = {
   goi: 'Gửi Hoa,',
-  dong: ['[Một câu mở đầu, ví dụ: tui có chuyện này muốn kể bà nghe.]'],
+  dong: ['[Một câu mở đầu, ví dụ: anh có chuyện này muốn kể em nghe.]'],
   nhac: 'Kéo xuống nha',
 };
 // Mỗi khoảnh khắc: "luc" là nhãn thời điểm trong ngày, "dong" là các dòng chữ chạy lên lần lượt.
 const CAU_CHUYEN = [
-  { luc: 'Bình minh', dong: ['[Lần đầu tui gặp bà: ở đâu, hôm đó thế nào.]'] },
-  { luc: 'Buổi sáng', dong: ['[Một điều nhỏ ở bà mà tui để ý từ sớm.]'] },
+  { luc: 'Bình minh', dong: ['[Lần đầu anh gặp em: ở đâu, hôm đó thế nào.]'] },
+  { luc: 'Buổi sáng', dong: ['[Một điều nhỏ ở em mà anh để ý từ sớm.]'] },
   { luc: 'Giữa trưa', dong: ['[Một kỷ niệm vui của hai đứa.]'] },
-  { luc: 'Xế chiều', dong: ['[Lúc tui nhận ra tui thích bà.]'] },
+  { luc: 'Xế chiều', dong: ['[Lúc anh nhận ra anh thích em.]'] },
   { luc: 'Hoàng hôn', dong: ['[Khúc cuối trước tờ tranh: một câu chốt.]'] },
 ];
 const LOI_CUOI = ['Chúc mừng sinh nhật,', 'tình yêu đời mình.'];
 const KY_TEN = '[Tên người gửi]';
 const GIF_CUOI = 'phac-thao-la-mozza'; // tên file GIF ở gốc repo, không kèm đuôi
-const MO_TA_GIF = 'Tranh vẽ có gió: cô gái búi tóc mặc váy lụa xanh, một tay ôm đoá hoa xanh trắng, tay kia ôm bé thỏ bông, đứng trong sân vườn quán La Mozza lúc hoàng hôn';
+const MO_TA_GIF = 'Tranh vẽ có gió: cô gái búi tóc mặc đầm vàng bơ cổ tim có nơ xanh trên vai, một tay ôm đoá hoa xanh trắng, tay kia ôm bé thỏ bông, đứng trong sân vườn quán La Mozza lúc hoàng hôn';
 
 /* ---------- BẢNG MÀU THEO THỜI ĐIỂM ----------
    Mỗi mốc ứng với một màn (mở đầu, 5 khoảnh khắc, màn cuối), trình duyệt tự pha màu giữa hai mốc.

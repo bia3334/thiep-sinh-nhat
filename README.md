@@ -2,7 +2,7 @@
 
 Tiến độ, các quyết định đã chốt và việc còn mở: xem `WORKLOG.md`.
 
-Thiệp sinh nhật vẽ tay bằng SVG: cô gái mặc váy lụa xanh viền ren, một tay ôm đoá hoa xanh trắng, tay kia ôm bé thỏ bông Franilla, đứng giữa đồi thông Đà Lạt lúc hoàng hôn.
+Thiệp sinh nhật vẽ tay bằng SVG: cô gái mặc đầm vàng bơ cổ tim (một vai bèo nhún, vai kia dây mảnh thắt nơ xanh), một tay ôm đoá hoa xanh trắng, tay kia ôm bé thỏ bông Franilla, đứng giữa đồi thông Đà Lạt lúc hoàng hôn.
 
 ## Hiện có
 
@@ -38,7 +38,7 @@ node tools/dung-thiep.js                            # dựng lại thiep.html sa
 
 Danh sách cảnh nằm ở hằng `CANH` (hàm vẽ, vị trí cô gái, chữ đi kèm). Thêm cảnh mới thì viết một hàm vẽ rồi khai thêm một mục ở đó.
 
-Vị trí và cỡ cô gái nằm ở hằng `GAI` đầu file. Mỗi phần tranh là một hàm riêng: `coGai()`, `boHoa()`, `vayLua()`, `thoSau()` + `thoTruoc()` (bé thỏ, vẽ hai lớp vì cánh tay nằm xen giữa), `canh()` (cảnh 01), `canhLaMozza()` (cảnh 02).
+Vị trí và cỡ cô gái nằm ở hằng `GAI` đầu file. Mỗi phần tranh là một hàm riêng: `coGai()`, `boHoa()`, `vayVang()` + `beoVai()` (đầm vàng, màu ở hằng `DAM`), `thoSau()` + `thoTruoc()` (bé thỏ, vẽ hai lớp vì cánh tay nằm xen giữa), `canh()` (cảnh 01), `canhLaMozza()` (cảnh 02).
 
 Chữ thêu trên hai tai thỏ và màu chỉ nằm ở hằng `THO` (`chuTrai`, `chuPhai`, `chiTheu`).
 
