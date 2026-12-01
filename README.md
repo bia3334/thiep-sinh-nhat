@@ -22,6 +22,7 @@ Công cụ:
 - `tools/ve-phac-thao.js`: vẽ ra cả hai file HTML. Toàn bộ hình là SVG sinh từ code, không dùng ảnh.
 - `tools/lam-gif.js`: chụp từng khung của tranh rồi ghép thành GIF.
 - `tools/dung-thiep.js`: dựng `thiep.html`. Lời, mật mã và bảng màu trời nằm ở khối "NỘI DUNG" và `MAU` đầu file. GIF cảnh 02 và phông Charm được nhúng thẳng vào trang.
+- `tools/lam-nhac.py`: soạn và thu nhạc hộp nhạc cho thiệp, ra `nhac/thu.mp3` (lúc đọc thư) và `nhac/sinh-nhat.mp3` (Happy Birthday lúc pháo hoa). Cần numpy và ffmpeg.
 - `tools/chup.js`: chụp cả tranh và cắt cận từng vùng để tự kiểm tra bằng mắt (ảnh ra thư mục `kiem-tra/`, không đưa vào git).
 - `tools/font-theu.css`: phông Charm đậm (latin + vietnamese) nhúng base64, dùng cho chữ thêu trên tai thỏ và biển tên quán.
 - `tools/lay-font.js`: tải lại phông trên từ Google Fonts khi muốn đổi phông.

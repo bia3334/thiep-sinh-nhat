@@ -189,6 +189,11 @@ const root = path.join(__dirname, '..');
 const gifPath = path.join(root, GIF_CUOI + '.gif');
 if (!fs.existsSync(gifPath)) throw new Error(`Chưa có ${GIF_CUOI}.gif. Chạy: node tools/lam-gif.js 540 40 ${GIF_CUOI}`);
 const gifB64 = fs.readFileSync(gifPath).toString('base64');
+// nhạc hộp nhạc (tạo bằng: python3 tools/lam-nhac.py). Thiếu file thì thiệp vẫn chạy, chỉ không có nhạc.
+const NHAC_TEP = { thu: path.join(root, 'nhac', 'thu.mp3'), sinhNhat: path.join(root, 'nhac', 'sinh-nhat.mp3') };
+const NHAC = Object.values(NHAC_TEP).every((t) => fs.existsSync(t))
+  ? Object.fromEntries(Object.entries(NHAC_TEP).map(([k, t]) => [k, fs.readFileSync(t).toString('base64')])) : null;
+if (!NHAC) console.warn('Chưa có nhạc trong thư mục nhac/, thiệp sẽ không có nhạc. Chạy: python3 tools/lam-nhac.py');
 const FONT_FILE = path.join(__dirname, 'font-theu.css');
 const FONT = fs.existsSync(FONT_FILE) ? fs.readFileSync(FONT_FILE, 'utf8') : '';
 if (!FONT) console.warn('Chưa có tools/font-theu.css, chữ viết tay sẽ dùng phông dự phòng. Chạy: node tools/lay-font.js');
@@ -313,6 +318,15 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 .phim button:focus-visible{outline:3px solid #FFD67A;outline-offset:3px}
 .phim .xoa{font-family:var(--chu);font-size:1.15rem;border-color:transparent;background:none}
 .phim .trong{visibility:hidden}
+/* nút tắt bật nhạc: góc trên bên phải của cột thiệp */
+.nut-nhac{position:fixed;z-index:5;top:calc(env(safe-area-inset-top, 0px) + 12px);right:max(12px, calc((100vw - var(--cot)) / 2 + 12px), env(safe-area-inset-right, 0px));
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;
+  border:1.5px solid rgba(255,248,236,.75);background:rgba(46,56,76,.32);color:#FFF8EC;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nut-nhac svg{width:20px;height:20px}
+.nut-nhac .loa-tat, .nut-nhac[aria-pressed="true"] .loa-bat{display:none}
+.nut-nhac[aria-pressed="true"] .loa-tat{display:block}
+.nut-nhac:focus-visible{outline:3px solid #FFD67A;outline-offset:3px}
 
 @media (prefers-reduced-motion: reduce){
   .len{transition:opacity .4s ease;transform:none}
@@ -321,6 +335,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 }
 `;
 
+const NHAC_JS = NHAC ? JSON.stringify(NHAC) : 'null';
 const JS = `
 (function(){
   var MAU = ${JSON.stringify(MAU)};
@@ -340,6 +355,7 @@ const JS = `
       window.scrollTo(0, 0); doMoc(); capNhat();
       setTimeout(function(){ document.querySelector('.khuc').classList.add('hien'); }, 500);
     }, 420);
+    batNhac();
   }
   function bam(k){
     if (xong) return;
@@ -356,10 +372,12 @@ const JS = `
     }
   }
   document.getElementById('phim').addEventListener('click', function(e){
+    moAm(); // trình duyệt chỉ cho phát tiếng sau khi người xem bấm, nên mở loa ngay lần bấm đầu
     var b = e.target.closest('button'); if (b) bam(b.getAttribute('data-k'));
   });
   document.addEventListener('keydown', function(e){
     if (xong) return;
+    moAm();
     if (/^[0-9]$/.test(e.key)) bam(e.key); else if (e.key === 'Backspace') bam('xoa');
   });
 
@@ -399,6 +417,58 @@ const JS = `
   doMoc(); capNhat();
 
   /* ----- chữ chạy lên khi khúc vào vùng giữa màn hình, kéo ngược lên thì chạy lại ----- */
+  /* ----- nhạc: bản "lá thư" lặp suốt lúc đọc, tới màn cuối chuyển sang "sinh nhật" -----
+     Dùng Web Audio để chuyển bài mượt và chỉnh được âm lượng trên iPhone. */
+  var NHAC = ${NHAC_JS};
+  var am = null, loaChinh = null, loa = {}, bai = {}, nguon = {}, choPhat = false, tatTieng = false, oCuoi = false;
+  var nutNhac = document.getElementById('nut-nhac');
+  function thanhBuffer(s){ var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
+  function moAm(){
+    if (am || !NHAC) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone gạt im lặng vẫn nghe
+    try { am = new AC(); } catch (e) { am = null; return; }
+    if (am.resume) am.resume();
+    loaChinh = am.createGain(); loaChinh.gain.value = 0.85; loaChinh.connect(am.destination);
+    ['thu', 'sinhNhat'].forEach(function(k){
+      loa[k] = am.createGain(); loa[k].gain.value = 0; loa[k].connect(loaChinh);
+      am.decodeAudioData(thanhBuffer(NHAC[k]), function(b){ bai[k] = b; if (k === 'thu' && choPhat) phatThu(); }, function(){});
+    });
+  }
+  function chay(k){
+    if (nguon[k]) { try { nguon[k].stop(); } catch (e) {} }
+    var n = am.createBufferSource(); n.buffer = bai[k]; n.loop = true; n.connect(loa[k]); n.start(0); nguon[k] = n;
+  }
+  function chinh(k, muc, nhanh){ if (loa[k]) { var g = loa[k].gain; g.cancelScheduledValues(am.currentTime); g.setTargetAtTime(muc, am.currentTime, nhanh || 0.5); } }
+  function phatThu(){ choPhat = false; if (!nguon.thu) chay('thu'); chinh('thu', oCuoi ? 0 : 1, 0.8); }
+  function batNhac(){
+    if (!am) return;
+    if (am.resume) am.resume();
+    if (bai.thu) phatThu(); else choPhat = true;
+    nutNhac.hidden = false;
+  }
+  function nhacCuoi(vao){
+    oCuoi = vao;
+    if (!am || !bai.thu) return;
+    if (vao) {
+      if (bai.sinhNhat) { chay('sinhNhat'); loa.sinhNhat.gain.value = 0; chinh('sinhNhat', 1, 0.35); }
+      chinh('thu', 0, 0.35);
+    } else {
+      chinh('sinhNhat', 0, 0.4); chinh('thu', 1, 0.8);
+    }
+  }
+  nutNhac.addEventListener('click', function(){
+    if (!am) return;
+    tatTieng = !tatTieng;
+    nutNhac.setAttribute('aria-pressed', tatTieng ? 'true' : 'false');
+    nutNhac.setAttribute('aria-label', tatTieng ? 'Bật nhạc' : 'Tắt nhạc');
+    if (tatTieng) am.suspend(); else am.resume();
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (!am) return;
+    if (document.hidden) am.suspend(); else if (!tatTieng && xong) am.resume();
+  });
+
   /* ----- pháo hoa ở màn cuối ----- */
   var giam = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cv = document.getElementById('phao-hoa'), ctx = cv.getContext && cv.getContext('2d');
@@ -458,7 +528,7 @@ const JS = `
     setTimeout(function(){
       if (doiBan) document.body.classList.toggle('doc-dai');
       [].forEach.call(truyen.querySelectorAll('.hien'), function(el){ el.classList.remove('hien'); });
-      phaoHoa(false);
+      phaoHoa(false); nhacCuoi(false);
       window.scrollTo(0, 0); doMoc(); capNhat();
       truyen.classList.remove('mo-di');
       setTimeout(function(){ khuc[0].classList.add('hien'); }, 350);
@@ -472,7 +542,7 @@ const JS = `
       ds.forEach(function(d){
         if (document.body.classList.contains('khoa')) return;
         d.target.classList.toggle('hien', d.isIntersecting);
-        if (d.target.parentNode.classList.contains('cuoi')) phaoHoa(d.isIntersecting);
+        if (d.target.parentNode.classList.contains('cuoi')) { phaoHoa(d.isIntersecting); nhacCuoi(d.isIntersecting); }
       });
     }, { rootMargin: '-12% 0px -40% 0px', threshold: 0 });
     [].forEach.call(document.querySelectorAll('.noi'), function(el){ io.observe(el); });
@@ -504,6 +574,11 @@ const THAN = `<!-- ============================================================
      Muốn đổi lời hay mật mã thì sửa khối "NỘI DUNG" trong script rồi chạy lại:
      node tools/dung-thiep.js
      ============================================================ -->
+
+<button type="button" class="nut-nhac" id="nut-nhac" aria-label="Tắt nhạc" aria-pressed="false" hidden>
+  <svg class="loa-bat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  <svg class="loa-tat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
 
 <div class="cong" id="cong">
   <div class="o-khoa">

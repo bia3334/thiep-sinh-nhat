@@ -51,7 +51,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Màn mở đầu ghi "Gửi Thư," (owner đổi từ "Gửi Vê" sang "Gửi Hoa", rồi ngày 01/12 sang "Gửi Thư"). Tên tab: "Thiệp gửi Thư".
 - Tên ký dưới lời chúc: "Chồng em".
 - Kéo tới cuối thiệp có cảnh bắn pháo hoa chúc mừng sinh nhật (owner nêu ý ngày 01/12).
-- Nhạc: owner đang tính ghép đoạn hợp của hai bài "Thanh Tâm" và "Cứ Thế". Chưa làm, chờ owner gửi file nhạc và chọn đoạn.
+- Nhạc: owner muốn ghép đoạn hợp của hai bài "Thanh Tâm" và "Cứ Thế", rồi bảo agent tự kiếm nhạc phù hợp. Agent không tải bài có bản quyền, và mạng chặn mọi kho nhạc miễn phí (Pixabay, archive.org, FMA, Incompetech, Musopen, Wikimedia), nên đã tự soạn nhạc hộp nhạc.
 - Thư có hai bản. Bản ngắn chỉ gồm những câu quan trọng, hiện mặc định. Bản dài là nguyên lá thư. Kéo tới cuối có hai nút: đổi sang bản kia, hoặc xem lại từ đầu. Chữ thêu trên tai thỏ vẫn giữ "Tặng Vê" và "Minh Thư".
 - Màn khoá: thay "Thiệp này có khoá" bằng nguyên câu "Hôm nay là 1 ngày đẹp trời anh rất thích em thấy thế nào" (ban đầu là "tui rất thích bà", đổi theo xưng hô mới). Ba chữ "thấy thế nào" là một phần của câu, không phải owner hỏi ý agent. Giữ nguyên từng chữ, không tách, không sửa, không nhận xét câu này khi owner không hỏi. Agent đã hiểu sai hai lần: lần đầu tách câu ra hai chỗ, lần sau cắt mất "thấy thế nào".
 - Cảnh 02: bàn và người phải cân đối. Bản bàn nhỏ bằng một phần tư người đã bị chê.
@@ -75,6 +75,8 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Hai nút cuối thiệp: owner nói "chọn lại hoặc đọc bản dài", agent hiểu "chọn lại" là xem lại từ đầu. Nút chính "Đọc thư đầy đủ" (ở bản dài thì thành "Đọc bản ngắn"), nút phụ "Xem lại từ đầu". Bấm nút nào thì trang mờ đi, về đầu, rồi hiện lại từ màn mở đầu.
 - Pháo hoa: màn cuối đổi sang trời chạng vạng (mặt trời lặn hẳn, sao hiện lên), các màn thư vẫn đi từ rạng đông tới hoàng hôn, câu hỏi cuối rơi đúng hoàng hôn. Pháo nổ ở khoảng trời phía trên tờ tranh và hai bên, nằm sau tờ tranh nên không che hình. Sáu quả đầu bắn dồn, sau đó thưa dần. Chỉ chạy khi màn cuối đang hiện, tắt nếu máy bật giảm chuyển động. Màu pháo lấy từ bảng màu tranh (vàng, hồng, xanh nhạt, kem, tím nhạt, cam).
 - Màn cuối thu tờ tranh còn tối đa 340px, hạ xuống 17% màn hình để chừa trời cho pháo hoa.
+- Nhạc tự soạn (`tools/lam-nhac.py`, ra `nhac/thu.mp3` và `nhac/sinh-nhat.mp3`): bản "lá thư" là giai điệu agent tự soạn, Rê trưởng, 76 nhịp mỗi phút, dài 2 phút 10 giây, lặp lại. Bản "sinh nhật" là Happy Birthday (giai điệu đã thuộc phạm vi công cộng) bằng hộp nhạc, nhịp 3/4, hai lượt, 39 giây. Agent không nghe được nên chỉ kiểm bằng số đo (không rè, giai điệu chiếm phần lớn năng lượng ở dải loa điện thoại). Owner cần nghe và duyệt.
+- Cách phát: nhạc bắt đầu khi nhập đúng 1314 (lần bấm phím đầu tiên mở loa vì trình duyệt chỉ cho phát tiếng sau khi người xem bấm). Tới màn cuối thì chuyển sang bản sinh nhật, rời màn cuối thì quay về. Nút tắt bật nhạc ở góc trên bên phải. Rời ứng dụng thì nhạc tạm dừng. Trên iPhone có đặt chế độ phát để gạt im lặng vẫn nghe.
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -84,7 +86,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 
 1. Chờ owner xem lại cảnh 02 sau khi phóng bàn ghế cho cân với người.
 2. Chờ owner duyệt các câu agent nhặt cho bản ngắn.
-3. Nhạc: cần owner gửi file hai bài và mốc giờ từng đoạn. Agent không nghe được nhạc nên không tự chọn được đoạn hợp.
+3. Nhạc: chờ owner nghe hai bản tự soạn. Nếu owner vẫn muốn đúng "Thanh Tâm" và "Cứ Thế" thì cần owner gửi file (mua hoặc tải từ tài khoản có quyền) và chỉ đoạn. Khi đó repo nên để private.
 4. Agent chưa xem được GIF chạy liên tục, chỉ so được từng khung. Độ mượt do owner kiểm tra. Tương tự, thiệp kéo mới được chụp từng mốc ở cỡ 390x844, chưa thử trên điện thoại thật.
 5. Chưa chốt cách đưa thiệp tới tay cô ấy (đường dẫn nào, mã QR hay gửi tin nhắn). Mật mã chỉ kiểm tra ngay trên trang nên không phải là bảo mật thật.
 6. Trang công khai để xem thử: repo đang public, `has_pages` là false. Agent không bật được Pages (API Pages bị proxy chặn). Đã thêm `index.html` (chuyển sang `thiep.html`) và `.nojekyll`. Owner bật ở Settings, Pages, Deploy from a branch, nhánh `thiep-keo`, thư mục `/ (root)`. Địa chỉ sẽ là https://bia3334.github.io/thiep-sinh-nhat/ . Trang và repo công khai thì ai có đường dẫn cũng đọc được thư và thấy mật mã trong code.
@@ -104,6 +106,7 @@ Thiệp kéo (`tools/dung-thiep.js`):
 
 - Sửa lời ở khối "NỘI DUNG" đầu file. Lá thư nằm ở mảng `THU`, mỗi phần tử một đoạn. `LOI_DAN` và `LOI_CUOI` phải ghép lại đúng bằng đoạn cuối của `THU`, script báo lỗi nếu lệch. Câu được tách tự động sau dấu chấm, chấm hỏi, chấm than.
 - Màu trời: bảy mốc gốc ở `MOC_MAU`, script tự chia đều cho màn mở đầu và các màn thư. Màn cuối dùng riêng mốc `DEM` (chạng vạng, có `sao: 1` để hiện sao).
+- Nhạc: chạy `python3 tools/lam-nhac.py` (cần numpy, ffmpeg có libmp3lame) rồi `node tools/dung-thiep.js`. Nốt nhạc viết thẳng trong script dạng (số MIDI, số phách). Thiếu thư mục `nhac/` thì thiệp vẫn dựng được, chỉ không có nhạc. Nhạc làm thiệp nặng thêm khoảng 2 MB.
 - Pháo hoa vẽ bằng canvas `#phao-hoa` (z-index 0, sau tờ tranh), bật tắt theo việc màn cuối vào hay ra khỏi vùng giữa màn hình. Thêm hay bớt đoạn thư không cần sửa bảng màu.
 - Mặt trời đi sau tờ thư nên không làm chữ khó đọc. Đoạn một câu không có tờ thư, đổi vị trí của nó thì chụp lại để soi.
 - `.doan` dùng `word-break: keep-all` để cụm chữ Hán (一三一四, 一生一世) không bị ngắt giữa dòng.
@@ -168,3 +171,4 @@ Những điều dễ vấp:
 | 01/12 | Tắt nét mặt theo ý owner. Thư làm hai bản, bản ngắn mặc định, hai nút cuối thiệp. Đổi thành "Gửi Thư", ký "Chồng em". Làm lại hai GIF |
 | 01/12 | Màn cuối: trời chạng vạng có sao và pháo hoa sau tờ tranh |
 | 01/12 | Thêm index.html và .nojekyll để owner bật GitHub Pages xem thử |
+| 01/12 | Tự soạn nhạc hộp nhạc (bản lá thư và Happy Birthday), nhúng vào thiệp, chuyển bài ở màn pháo hoa, nút tắt nhạc |
