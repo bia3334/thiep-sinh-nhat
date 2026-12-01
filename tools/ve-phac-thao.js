@@ -610,7 +610,7 @@ function thoTruoc() {
 }
 
 /* ============================================================
-   CÔ GÁI (không vẽ mắt) — gốc toạ độ: đỉnh đầu, trục giữa người
+   CÔ GÁI. Gốc toạ độ: đỉnh đầu, trục giữa người. Nét mặt bật tắt bằng NET_MAT.
    ============================================================ */
 /* ---------- nét mặt cô gái (vẽ theo ảnh, giữ nét tay mềm như phần còn lại của tranh) ----------
    Mắt nâu sẫm, mí trên đậm hơi rủ ở đuôi cho hiền, chân mày ngang mảnh nằm dưới lớp mái thưa,
