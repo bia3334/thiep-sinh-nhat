@@ -52,6 +52,6 @@ Chuyển động chỉ chạy khi thẻ `<svg>` có lớp `dong`, nên trang HTM
 
 ## Quy ước
 
-- Cô gái không vẽ mắt (chỉ má hồng và nụ cười nhỏ). Bé thỏ thì có mắt hạt đen.
+- Nét mặt cô gái bật tắt bằng hằng `NET_MAT` đầu `tools/ve-phac-thao.js`: `true` vẽ mắt, chân mày, mũi, môi; `false` là mặt cũ chỉ có má hồng và nụ cười nhỏ. Bé thỏ có mắt hạt đen.
 - Chữ trên trang chỉ dùng tiếng Việt.
 - Không đưa ảnh chụp thật vào repo.

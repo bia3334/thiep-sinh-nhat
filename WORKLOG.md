@@ -33,7 +33,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 
 ## 3. Owner đã chốt, đừng tự ý đổi
 
-- Cô gái không vẽ mắt. Hiện có má hồng và nụ cười nhỏ.
+- Nét mặt: ngày 01/12 owner gửi ba ảnh chân dung và bảo "vẽ thử nét mặt", nên bỏ quy tắc cũ "không vẽ mắt". Đây là bản thử, owner chưa duyệt. Muốn quay về mặt cũ thì đặt `NET_MAT = false` đầu `tools/ve-phac-thao.js` rồi vẽ lại, làm lại GIF và dựng lại thiệp. Ảnh chân dung không đưa vào repo.
 - Tóc búi cao, mái thưa.
 - Trang phục: đầm vàng bơ theo ảnh owner gửi ngày 01/12 (thay váy lụa xanh viền ren). Cổ tim, thân ôm phủ ren thêu hoa nhỏ, một vai bèo nhún, vai kia dây mảnh thắt nơ xanh, chân váy xoè chữ A có lớp voan mỏng phủ ngoài, dài trên gối.
 - Một tay ôm đoá hoa, tay kia ôm bé thỏ bông Jellycat Franilla Luxe Bunny màu kem.
@@ -66,6 +66,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Trái và phải của tai thỏ tính theo hướng người xem tranh.
 - Đầm vàng: bèo nhún đặt ở vai bên phải tranh, dây mảnh có nơ ở vai bên trái tranh, giữ đúng như ảnh mẫu. Vì bó hoa nằm bên phải nên bèo nhún bị bó hoa che gần hết. Nếu owner muốn thấy bèo nhún thì lật đầm (bèo sang vai bên trái tranh, nơ bị che).
 - Đầm vàng: màu nền `#F7EBB4`, nơ `#4A6FB0`, lấy theo ảnh. Ren thêu vẽ thành các bông năm cánh nhỏ màu kem, không vẽ chi tiết hoa văn thật.
+- Nét mặt (vẽ ở `netMat()` và `mat()`): mắt nâu sẫm, mí trên đậm hơi hất ở đuôi, chân mày ngang mảnh nằm dưới mái thưa, mũi một nét cong, môi đầy màu hồng san hô hơi mỉm, má hồng dưới mắt. Giữ nét vẽ tay như phần còn lại của tranh, không vẽ giống ảnh chụp. Màu tóc giữ như cũ, chưa chỉnh theo ảnh.
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -152,3 +153,4 @@ Những điều dễ vấp:
 | 24/11 | Màn khoá: bổ sung "thấy thế nào" cho đủ câu của owner |
 | 01/12 | Đổi xưng hô sang anh với em. Thay váy lụa xanh bằng đầm vàng bơ theo ảnh owner gửi, làm lại hai GIF |
 | 01/12 | Đưa nguyên văn lá thư của owner vào thiệp kéo: tám màn thư, câu hỏi đứng riêng, lời chúc cuối trên tờ tranh |
+| 01/12 | Vẽ thử nét mặt cô gái theo ảnh owner gửi (mắt, chân mày, mũi, môi), có công tắc `NET_MAT` để quay về mặt cũ. Làm lại hai GIF |

@@ -15,6 +15,9 @@ const path = require('path');
 const W = 900, H = 1280;
 const INK = '#3B4560';
 const GAI = { x: 425, y: 350, s: 1.12 }; // vị trí + cỡ cô gái trong tranh
+// Nét mặt: true = vẽ mắt, chân mày, mũi, môi theo ảnh owner gửi ngày 01/12.
+//          false = mặt cũ không vẽ mắt (chỉ má hồng và nụ cười nhỏ).
+const NET_MAT = true;
 const MT = { x: 250, y: 522 }; // mặt trời lặn, vừa chạm dãy núi bên trái
 
 /* ---------- số ngẫu nhiên có hạt giống (để lần nào vẽ cũng ra y hệt) ---------- */
@@ -609,6 +612,45 @@ function thoTruoc() {
 /* ============================================================
    CÔ GÁI (không vẽ mắt) — gốc toạ độ: đỉnh đầu, trục giữa người
    ============================================================ */
+/* ---------- nét mặt cô gái (vẽ theo ảnh, giữ nét tay mềm như phần còn lại của tranh) ----------
+   Mắt nâu sẫm, mí trên đậm hơi rủ ở đuôi cho hiền, chân mày ngang mảnh nằm dưới lớp mái thưa,
+   mũi nhỏ chỉ một nét cong, môi đầy màu hồng san hô hơi mỉm, má hồng đánh dưới mắt.
+   Toạ độ theo khung đầu của coGai(): mặt rộng từ -42 tới 42, mái thưa phủ tới khoảng y = 50. */
+function mat(cx, cy, d) {
+  // d = -1: mắt bên trái tranh, đuôi mắt hướng sang trái; d = 1: ngược lại
+  const trong = [cx - d * 8, cy + 0.6], ngoai = [cx + d * 9.2, cy + 1];
+  const vien = `M${P(trong)} Q${f(cx - d)},${cy - 10} ${P(ngoai)} Q${cx},${cy + 7} ${P(trong)}Z`;
+  const id = d < 0 ? 'mat-trai' : 'mat-phai';
+  let s = `<clipPath id="${id}"><path d="${vien}"/></clipPath>`;
+  s += `<path d="${vien}" fill="#FFFDF8"/>`;
+  s += `<g clip-path="url(#${id})"><ellipse cx="${cx + d * 0.4}" cy="${cy - 0.2}" rx="5.2" ry="5.8" fill="#3B2520"/>`
+    + `<ellipse cx="${cx + d * 0.4}" cy="${cy + 2}" rx="3.6" ry="2.8" fill="#6A4234" opacity=".55"/>`
+    + `<path d="M${P(trong)} Q${f(cx - d)},${cy - 10} ${P(ngoai)}" fill="none" stroke="#3B2520" stroke-width="3" opacity=".25"/></g>`;
+  s += `<circle cx="${cx - 1.6}" cy="${cy - 2}" r="1.8" fill="#FFFFFF"/><circle cx="${cx + 2}" cy="${cy + 2.2}" r=".85" fill="#FFFFFF" opacity=".85"/>`;
+  // mí trên đậm + đuôi mắt hất nhẹ, mí dưới mảnh ở nửa ngoài, nếp mí mờ phía trên
+  s += `<path d="M${P(trong)} Q${f(cx - d)},${cy - 10} ${P(ngoai)} l${d * 2.4},1.4" fill="none" stroke="#2E2230" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path d="M${f(cx + d * 1)},${f(cy + 4.3)} Q${f(cx + d * 6.4)},${f(cy + 4)} ${f(cx + d * 9)},${f(cy + 1.4)}" fill="none" stroke="#8B5A4A" stroke-width=".9" stroke-linecap="round" opacity=".7"/>`;
+  s += `<path d="M${f(cx - d * 4.8)},${f(cy - 6.4)} Q${f(cx + d * 1.5)},${f(cy - 10)} ${f(cx + d * 8.6)},${f(cy - 4.2)}" fill="none" stroke="#C98C78" stroke-width=".9" stroke-linecap="round" opacity=".75"/>`;
+  return s;
+}
+function netMat() {
+  let s = '';
+  // má hồng đánh ngay dưới mắt
+  s += `<ellipse cx="-24" cy="76" rx="10.5" ry="6.4" fill="#F2A39C" opacity=".5"/><ellipse cx="24" cy="76" rx="10.5" ry="6.4" fill="#F2A39C" opacity=".5"/>`;
+  // chân mày ngang mảnh (mái thưa vẽ sau sẽ phủ lên, nhìn xuyên thấy)
+  s += `<path d="M-27,51 Q-19,47.4 -9.5,49.4 M27,51 Q19,47.4 9.5,49.4" fill="none" stroke="#5A3226" stroke-width="2.3" stroke-linecap="round" opacity=".75"/>`;
+  s += mat(-17, 61, -1) + mat(17, 61, 1);
+  // mũi nhỏ: một nét cong và chút bóng dưới cánh mũi
+  s += `<path d="M1.2,68 Q3.6,74 0.2,77.4" fill="none" stroke="#D2937E" stroke-width="1.4" stroke-linecap="round"/>`;
+  s += `<path d="M-3,77.6 q1.6,1 3,0 M3.6,77.2 q.8,.6 1.4,0" fill="none" stroke="#D2937E" stroke-width="1" stroke-linecap="round" opacity=".8"/>`;
+  // môi đầy, hồng san hô, khoé hơi nhếch lên
+  s += `<g id="mieng"><path d="M-9.5,88.6 Q-5,85.6 -1.2,87.4 Q0,86.8 1.2,87.4 Q5,85.6 9.5,88.6 Q4.6,90.6 0,90.4 Q-4.6,90.6 -9.5,88.6Z" fill="#DE7774"/>`
+    + `<path d="M-8.6,89.4 Q0,99.2 8.6,89.4 Q4.4,91.2 0,91 Q-4.4,91.2 -8.6,89.4Z" fill="#EA8F8A"/>`
+    + `<path d="M-3.6,93.6 Q0,95 3.6,93.6" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>`
+    + `<path d="M-10.2,88 Q-5,90.4 0,90.6 Q5,90.4 10.2,88" fill="none" stroke="#B4555A" stroke-width="1.3" stroke-linecap="round"/></g>`;
+  return s;
+}
+
 function coGai() {
   const da = '#F8D9C6', daBong = '#EDBDA6', toc = '#7A4230', tocDam = '#512A1F', tocSang = '#AD6844';
   let s = '';
@@ -663,10 +705,13 @@ function coGai() {
   s += `<path class="n" fill="${da}" d="M41,56 C50,52 52,66 47,76 C45,80 42,80 40,76Z"/>`;
   // mặt
   s += `<path class="n" fill="${da}" d="M-42,48 C-43,14 -26,-4 0,-4 C26,-4 43,14 42,48 C42,74 28,98 10,107 C4,110 -4,110 -10,107 C-28,98 -42,74 -42,48 Z"/>`;
-  // má hồng + nụ cười nhỏ (không vẽ mắt)
-  s += `<ellipse cx="-22" cy="74" rx="11" ry="7" fill="#F2A39C" opacity=".5"/>`;
-  s += `<ellipse cx="22" cy="74" rx="11" ry="7" fill="#F2A39C" opacity=".5"/>`;
-  s += `<path id="mieng" d="M-7,89 Q0,95 7,89" fill="none" stroke="#D2706E" stroke-width="2.2" stroke-linecap="round"/>`;
+  if (NET_MAT) s += netMat();
+  else {
+    // má hồng + nụ cười nhỏ (không vẽ mắt)
+    s += `<ellipse cx="-22" cy="74" rx="11" ry="7" fill="#F2A39C" opacity=".5"/>`;
+    s += `<ellipse cx="22" cy="74" rx="11" ry="7" fill="#F2A39C" opacity=".5"/>`;
+    s += `<path id="mieng" d="M-7,89 Q0,95 7,89" fill="none" stroke="#D2706E" stroke-width="2.2" stroke-linecap="round"/>`;
+  }
   // tóc phủ đỉnh đầu + mái thưa
   s += `<path fill="${toc}" d="M-46,62 C-55,30 -51,-6 -22,-18 C-8,-23 12,-23 24,-17 C51,-5 55,30 46,62`
     + ` C45,50 42,41 37,32 C28,23 14,19 2,21 C-12,19 -27,23 -37,32 C-42,41 -45,50 -46,62 Z"/>`;
