@@ -63,7 +63,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Thiệp kéo: giữ dòng phụ "Nhập bốn số để mở thiệp" dưới bốn ô mật mã.
 - Cảnh 02: bộ bàn ghế phóng 1,7 lần (hằng `BAN`) để mặt bàn cao ngang hông cô gái, dù và bàn dời sang trái 32 đơn vị, cô gái dời sang trái 24 đơn vị (`gaiX` 306). Ghế bên phải bị mép tranh cắt một phần.
 - Thiệp kéo, cách bày lá thư: thêm "Gửi Thư," trên đoạn đầu. Đoạn đầu ở màn mở đầu, bảy đoạn giữa mỗi đoạn một màn kéo, câu hỏi "Vậy em có muốn..." đứng riêng, chữ to, không có tờ thư phía sau. Đoạn cuối gắn vào tờ tranh: "Và điều quan trọng nhất của ngày hôm nay:" là dòng dẫn nhỏ, "chúc mừng sinh nhật em, / tình yêu của đời anh." viết tay hai dòng.
-- Thiệp kéo: mỗi đoạn nằm trên một tờ thư mờ (nền kem trong, làm nhoè trời phía sau) để đọc rõ trên mọi màu trời. Câu trong đoạn hiện ra lần lượt. Bỏ năm nhãn thời điểm (Bình minh, Buổi sáng...) vì không khớp nội dung thư.
+- Thiệp kéo: mỗi đoạn bản dài nằm trên một tờ thư nền kem (không kính mờ) để đọc rõ trên mọi màu trời. Cả đoạn hiện cùng lúc với tờ thư. Bỏ năm nhãn thời điểm (Bình minh, Buổi sáng...) vì không khớp nội dung thư.
 - Thiệp kéo: giữ nguyên chữ của owner, kể cả "kỉ niệm" viết i và dấu ngoặc thẳng quanh "một đời một kiếp". Không nhận xét hay góp ý nội dung thư khi owner không hỏi.
 - Thiệp kéo: cô gái chỉ hiện ở màn cuối. Đoạn kéo chỉ có đồi thông, LangBiang, nhà thờ vẽ dạng bóng đổ. Mặt trời mọc bên phải, lặn bên trái cho khớp tờ tranh.
 - Thiệp kéo: màn khoá dùng bàn phím số tự vẽ, không có nút "đồng ý" ở cuối để câu trả lời dành cho lúc gặp mặt.
@@ -80,6 +80,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Owner báo không nghe thấy nhạc (01/12, chưa rõ máy và trình duyệt). Agent thêm: phát mẫu rỗng và một thẻ audio im lặng ngay lần bấm phím đầu để mở loa iPhone, bấm bất kỳ đâu sẽ mở lại loa nếu còn bị chặn, sau 1,5 giây mà loa chưa chạy thì nút nhạc nhấp nháy mời bấm. Chưa xác nhận được trên máy thật.
 - Lá thư bản 03/12 bày thành mười màn: đoạn đầu ở màn mở đầu, đoạn "Em từng hỏi anh..." cùng khổ thơ là một màn, đoạn "Đến nhà thơ..." là màn kế tiếp, đoạn cuối gắn vào tờ tranh. Khổ thơ hiện ở cả hai bản, chữ nghiêng, căn giữa, giữ nguyên bốn dòng, hiện chậm từng dòng.
 - Bản ngắn: owner chê bản đầu quá ít thông tin (03/12). Bản hiện tại giữ đủ mạch từng màn, chỉ lược câu phụ, khoảng 3 tới 5 câu mỗi màn, vẫn nguyên văn. Màn 1314 có thêm câu giải nghĩa yī sān yī sì. Chữ bản ngắn thu còn khoảng 19px ở điện thoại để mọi màn dừng trước đỉnh núi (đo ở 390x844: chữ kết thúc trước 54% chiều cao). Owner chưa duyệt từng câu.
+- Bản dài: owner báo có màn không hiện hết chữ (03/12). Nguyên nhân: từng câu hiện lần lượt chậm, khổ thơ tính độ trễ sai (dòng cuối gần 6 giây mới hiện), và lớp kính mờ (backdrop-filter) dễ làm Safari iPhone vẽ thiếu chữ. Đã sửa: cả đoạn hiện cùng tờ thư, khổ thơ hiện từng dòng nhưng xong trong khoảng 2 giây, tờ thư bỏ kính mờ và dùng nền kem đục hơn. Đã đo ở 390x844, 375x560, 360x640: mọi màn đủ chữ sau 2,5 giây. Chưa thử trên iPhone thật.
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -178,3 +179,4 @@ Những điều dễ vấp:
 | 01/12 | Owner không nghe thấy nhạc: thêm các bước mở loa cho iPhone và nút nhạc nhấp nháy khi loa bị chặn |
 | 03/12 | Thay lá thư bằng bản owner sửa: thêm khổ thơ "Sóng", đoạn duyên số và đoạn "anh yêu em, rất nhiều", cập nhật bản ngắn |
 | 03/12 | Bản ngắn thêm ý theo góp ý của owner (quá ít thông tin), thu cỡ chữ cho vừa màn hình |
+| 03/12 | Sửa bản dài không hiện hết chữ: cả đoạn hiện cùng tờ thư, sửa độ trễ khổ thơ, bỏ kính mờ |

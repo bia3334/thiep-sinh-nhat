@@ -68,14 +68,13 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 .goi{font-family:var(--chu-tay);font-weight:700;font-size:clamp(1.9rem,8.6vw,2.5rem);line-height:1.15;margin-bottom:10px}
 /* tờ thư: lớp giấy mờ để chữ đọc rõ dù trời và đồi phía sau đổi màu */
 .la-thu{width:100%;max-width:27em;text-align:left;padding:20px 22px 22px;border-radius:14px;
-  background:rgba(255,251,243,.62);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  background:rgba(255,251,243,.82); /* không dùng kính mờ: Safari trên iPhone hay vẽ thiếu chữ bên trong lớp kính mờ */
   box-shadow:0 14px 34px -20px rgba(30,24,50,.5),0 0 0 1px rgba(255,255,255,.35) inset}
 .tho{font-style:italic;text-align:center;font-size:clamp(1.12rem,4.8vw,1.3rem);line-height:1.7;margin-top:.9em}
 .ban-ngan .tho{font-size:clamp(1.2rem,5.2vw,1.45rem);text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8)}
 .dong-tho{display:block}
-.dong-tho.len{transition-delay:calc(.6s + var(--i,0) * .45s)} /* thơ hiện chậm, từng dòng một */
+.dong-tho.len{transition-delay:calc(var(--goc,0s) + var(--i,0) * .3s)} /* thơ hiện từng dòng, xong cả khổ trong khoảng 2 giây */
 .doan{font-size:clamp(1.04rem,4.4vw,1.18rem);line-height:1.68;text-wrap:pretty;word-break:keep-all} /* keep-all: cụm chữ Hán như 一三一四 không bị ngắt giữa dòng */
-.cau.len{transform:none;transition:opacity 1s ease;transition-delay:calc(.35s + var(--i,0) * .32s)}
 .cau-lon{font-style:italic;font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.4;max-width:15em;text-wrap:balance;
   text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8);margin-top:10vh}
 .loi-dan{font-style:italic;font-size:clamp(.88rem,4vw,1rem);color:#5A6478;margin-bottom:6px;text-wrap:balance}
@@ -202,7 +201,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
       <div class="ban-dai">
         <div class="la-thu len">
           <p class="goi">Gửi Thư,</p>
-          <p class="doan"><span class="cau len" style="--i:1">Đôi lúc anh tự hỏi, kỉ niệm rốt cuộc là gì, mà mỗi lần nhắc đến, lòng người vừa thấy hạnh phúc lại vừa thấy đau.</span> <span class="cau len" style="--i:2">Anh nghĩ cả hai ta đều từng có những kỉ niệm đẹp, và cũng đều từng mang những vết thương từ những người đã cũ.</span></p>
+          <p class="doan">Đôi lúc anh tự hỏi, kỉ niệm rốt cuộc là gì, mà mỗi lần nhắc đến, lòng người vừa thấy hạnh phúc lại vừa thấy đau. Anh nghĩ cả hai ta đều từng có những kỉ niệm đẹp, và cũng đều từng mang những vết thương từ những người đã cũ.</p>
         </div>
       </div>
       <p class="nhac len" style="--i:4">Kéo xuống nha
@@ -221,7 +220,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
         <p class="y len" style="--i:4">Sau cuộc trò chuyện đó, anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.</p>
       </div>
       <div class="ban-dai">
-        <div class="la-thu len"><p class="doan"><span class="cau len" style="--i:1">Có một ngày anh vẫn nhớ rất rõ: 21/10.</span> <span class="cau len" style="--i:2">Hôm ấy em kể anh nghe câu chuyện của em, và anh nhìn thấy nỗi buồn trong mắt em.</span> <span class="cau len" style="--i:3">Trong lòng anh chợt dâng lên một cảm giác rất lạ.</span> <span class="cau len" style="--i:4">Cũng chính hôm ấy, anh trải lòng với em về câu chuyện của riêng mình.</span> <span class="cau len" style="--i:5">Sau cuộc trò chuyện đó, anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.</span></p></div>
+        <div class="la-thu len"><p class="doan">Có một ngày anh vẫn nhớ rất rõ: 21/10. Hôm ấy em kể anh nghe câu chuyện của em, và anh nhìn thấy nỗi buồn trong mắt em. Trong lòng anh chợt dâng lên một cảm giác rất lạ. Cũng chính hôm ấy, anh trải lòng với em về câu chuyện của riêng mình. Sau cuộc trò chuyện đó, anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.</p></div>
       </div>
     </div>
   </section>
@@ -236,7 +235,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
         <p class="y len" style="--i:4">Anh chưa từng dự định trước điều gì, vậy mà vẫn rung động trước em nhanh đến thế.</p>
       </div>
       <div class="ban-dai">
-        <div class="la-thu len"><p class="doan"><span class="cau len" style="--i:1">Em có tin vào duyên số không?</span> <span class="cau len" style="--i:2">Anh thì tin.</span> <span class="cau len" style="--i:3">Với anh, tình yêu là một loại duyên: vô tình gặp gỡ, rồi thích, rồi yêu.</span> <span class="cau len" style="--i:4">Anh chưa từng dự định trước điều gì, vậy mà vẫn rung động trước em nhanh đến thế.</span> <span class="cau len" style="--i:5">Những chuyện xảy ra sau ngày hôm ấy giống như những chất xúc tác, cứ từng chút một đưa anh lại gần em hơn.</span></p></div>
+        <div class="la-thu len"><p class="doan">Em có tin vào duyên số không? Anh thì tin. Với anh, tình yêu là một loại duyên: vô tình gặp gỡ, rồi thích, rồi yêu. Anh chưa từng dự định trước điều gì, vậy mà vẫn rung động trước em nhanh đến thế. Những chuyện xảy ra sau ngày hôm ấy giống như những chất xúc tác, cứ từng chút một đưa anh lại gần em hơn.</p></div>
       </div>
     </div>
   </section>
@@ -249,7 +248,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
         <p class="y len" style="--i:2">Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.</p>
       </div>
       <div class="ban-dai">
-        <div class="la-thu len"><p class="doan"><span class="cau len" style="--i:1">Anh nhớ có lần em nói, chồng tương lai của em phải là một người giỏi giang.</span> <span class="cau len" style="--i:2">Vậy thì hôm nay, anh xin phép được nộp đơn ứng tuyển vào vị trí ấy.</span> <span class="cau len" style="--i:3">Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.</span></p></div>
+        <div class="la-thu len"><p class="doan">Anh nhớ có lần em nói, chồng tương lai của em phải là một người giỏi giang. Vậy thì hôm nay, anh xin phép được nộp đơn ứng tuyển vào vị trí ấy. Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.</p></div>
       </div>
     </div>
   </section>
@@ -263,7 +262,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
         <p class="y len" style="--i:3">Thầy bói chỉ mải xem những chuyện chưa xảy ra, mà quên mất phải nhìn lại những chuyện đã xảy ra.</p>
       </div>
       <div class="ban-dai">
-        <div class="la-thu len"><p class="doan"><span class="cau len" style="--i:1">Anh cũng nhớ chuyện người ta không bói ra được khi nào em gặp chồng.</span> <span class="cau len" style="--i:2">Em biết vì sao không?</span> <span class="cau len" style="--i:3">Vì chúng mình đã gặp nhau từ rất lâu rồi.</span> <span class="cau len" style="--i:4">Thầy bói chỉ mải xem những chuyện chưa xảy ra, mà quên mất phải nhìn lại những chuyện đã xảy ra.</span></p></div>
+        <div class="la-thu len"><p class="doan">Anh cũng nhớ chuyện người ta không bói ra được khi nào em gặp chồng. Em biết vì sao không? Vì chúng mình đã gặp nhau từ rất lâu rồi. Thầy bói chỉ mải xem những chuyện chưa xảy ra, mà quên mất phải nhìn lại những chuyện đã xảy ra.</p></div>
       </div>
     </div>
   </section>
@@ -273,10 +272,10 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
       <div class="ban-ngan">
         <p class="y len" style="--i:0">Em từng hỏi anh, vì sao anh yêu em.</p>
         <p class="y len" style="--i:1">Thú thật là anh cũng không biết nữa.</p>
-        <p class="y len" style="--i:2">Ngay cả Xuân Quỳnh cũng từng băn khoăn y như vậy trong bài &quot;Sóng&quot;:</p><p class="tho"><span class="dong-tho len" style="--i:4">Sóng bắt đầu từ gió</span><span class="dong-tho len" style="--i:5">Gió bắt đầu từ đâu?</span><span class="dong-tho len" style="--i:6">Em cũng không biết nữa</span><span class="dong-tho len" style="--i:7">Khi nào ta yêu nhau</span></p>
+        <p class="y len" style="--i:2">Ngay cả Xuân Quỳnh cũng từng băn khoăn y như vậy trong bài &quot;Sóng&quot;:</p><p class="tho" style="--goc:1.14s"><span class="dong-tho len" style="--i:0">Sóng bắt đầu từ gió</span><span class="dong-tho len" style="--i:1">Gió bắt đầu từ đâu?</span><span class="dong-tho len" style="--i:2">Em cũng không biết nữa</span><span class="dong-tho len" style="--i:3">Khi nào ta yêu nhau</span></p>
       </div>
       <div class="ban-dai">
-        <div class="la-thu len"><p class="doan"><span class="cau len" style="--i:1">Em từng hỏi anh, vì sao anh yêu em.</span> <span class="cau len" style="--i:2">Người ta thường nói, yêu ai thì cũng phải có lý do.</span> <span class="cau len" style="--i:3">Còn anh, thú thật là anh cũng không biết nữa.</span> <span class="cau len" style="--i:4">Ngay cả Xuân Quỳnh cũng từng băn khoăn y như vậy trong bài &quot;Sóng&quot;:</span></p><p class="tho"><span class="dong-tho len" style="--i:6">Sóng bắt đầu từ gió</span><span class="dong-tho len" style="--i:7">Gió bắt đầu từ đâu?</span><span class="dong-tho len" style="--i:8">Em cũng không biết nữa</span><span class="dong-tho len" style="--i:9">Khi nào ta yêu nhau</span></p></div>
+        <div class="la-thu len"><p class="doan">Em từng hỏi anh, vì sao anh yêu em. Người ta thường nói, yêu ai thì cũng phải có lý do. Còn anh, thú thật là anh cũng không biết nữa. Ngay cả Xuân Quỳnh cũng từng băn khoăn y như vậy trong bài &quot;Sóng&quot;:</p><p class="tho" style="--goc:0.40s"><span class="dong-tho len" style="--i:0">Sóng bắt đầu từ gió</span><span class="dong-tho len" style="--i:1">Gió bắt đầu từ đâu?</span><span class="dong-tho len" style="--i:2">Em cũng không biết nữa</span><span class="dong-tho len" style="--i:3">Khi nào ta yêu nhau</span></p></div>
       </div>
     </div>
   </section>
@@ -290,7 +289,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
         <p class="y len" style="--i:3">Anh yêu em vì em là em, chẳng vì điều gì khác.</p>
       </div>
       <div class="ban-dai">
-        <div class="la-thu len"><p class="doan"><span class="cau len" style="--i:1">Đến nhà thơ còn chẳng trả lời được, thì anh đành chịu thôi.</span> <span class="cau len" style="--i:2">Có những người rất thích ăn chuối, nhưng lại chẳng thích kem chuối, bánh chuối hay bất cứ món gì làm từ chuối.</span> <span class="cau len" style="--i:3">Họ chỉ thích đúng trái chuối, nguyên vẹn như nó vốn là.</span> <span class="cau len" style="--i:4">Anh nghĩ tình yêu cũng vậy.</span> <span class="cau len" style="--i:5">Anh yêu em vì em là em, chẳng vì điều gì khác.</span></p></div>
+        <div class="la-thu len"><p class="doan">Đến nhà thơ còn chẳng trả lời được, thì anh đành chịu thôi. Có những người rất thích ăn chuối, nhưng lại chẳng thích kem chuối, bánh chuối hay bất cứ món gì làm từ chuối. Họ chỉ thích đúng trái chuối, nguyên vẹn như nó vốn là. Anh nghĩ tình yêu cũng vậy. Anh yêu em vì em là em, chẳng vì điều gì khác.</p></div>
       </div>
     </div>
   </section>
@@ -304,7 +303,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
         <p class="y len" style="--i:3">Anh yêu em, rất nhiều.</p>
       </div>
       <div class="ban-dai">
-        <div class="la-thu len"><p class="doan"><span class="cau len" style="--i:1">Anh có thể nghĩ ra hàng trăm lí do để dừng cảm xúc ấy lại, nhưng tất cả đều trở nên vô nghĩa mỗi khi anh nhìn thấy em.</span> <span class="cau len" style="--i:2">Người ta nói, yêu là phải nói, nhớ là phải tìm.</span> <span class="cau len" style="--i:3">Anh không biết mình đã rung động và yêu em từ lúc nào, nhưng có một điều anh dám chắc: anh yêu em, rất nhiều.</span></p></div>
+        <div class="la-thu len"><p class="doan">Anh có thể nghĩ ra hàng trăm lí do để dừng cảm xúc ấy lại, nhưng tất cả đều trở nên vô nghĩa mỗi khi anh nhìn thấy em. Người ta nói, yêu là phải nói, nhớ là phải tìm. Anh không biết mình đã rung động và yêu em từ lúc nào, nhưng có một điều anh dám chắc: anh yêu em, rất nhiều.</p></div>
       </div>
     </div>
   </section>
@@ -319,7 +318,7 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
         <p class="y len" style="--i:4">Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.</p>
       </div>
       <div class="ban-dai">
-        <div class="la-thu len"><p class="doan"><span class="cau len" style="--i:1">Anh nghĩ đã đến lúc mình gác lại những kỉ niệm cũ, để cùng nhau viết tiếp những kỉ niệm của riêng hai đứa mình.</span> <span class="cau len" style="--i:2">Con số 1314 em nhập lúc đầu, đọc là yī sān yī sì (一三一四), nghe gần giống yī shēng yī shì (一生一世), nghĩa là &quot;một đời một kiếp&quot;.</span> <span class="cau len" style="--i:3">Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.</span></p></div>
+        <div class="la-thu len"><p class="doan">Anh nghĩ đã đến lúc mình gác lại những kỉ niệm cũ, để cùng nhau viết tiếp những kỉ niệm của riêng hai đứa mình. Con số 1314 em nhập lúc đầu, đọc là yī sān yī sì (一三一四), nghe gần giống yī shēng yī shì (一生一世), nghĩa là &quot;một đời một kiếp&quot;. Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.</p></div>
       </div>
     </div>
   </section>

@@ -199,8 +199,8 @@ const dongChu = (arr, lop = 'dong-chu', batDau = 0) => arr.map((s, i) => `<p cla
 // một đoạn thư: các câu nằm liền nhau như đoạn văn, câu nào tới lượt thì hiện ra
 const dongNgan = (arr) => arr.map((d, i) => `<p class="${d.length <= 6 ? 'y-so' : 'y'} len" style="--i:${i}">${esc(d)}</p>`).join('\n        ');
 // khổ thơ: mỗi dòng một hàng, hiện lần lượt sau phần văn xuôi
-const khoTho = (tho, batDau = 0) => tho ? `<p class="tho">${tho.map((d, i) => `<span class="dong-tho len" style="--i:${batDau + i}">${esc(d)}</span>`).join('')}</p>` : '';
-const doanThu = (doan, batDau = 0) => `<p class="doan">${cau(doan).map((c, i) => `<span class="cau len" style="--i:${batDau + i}">${esc(c)}</span>`).join(' ')}</p>`;
+const khoTho = (tho, tre = 0) => tho ? `<p class="tho" style="--goc:${tre.toFixed(2)}s">${tho.map((d, i) => `<span class="dong-tho len" style="--i:${i}">${esc(d)}</span>`).join('')}</p>` : '';
+const doanThu = (doan) => `<p class="doan">${esc(doan)}</p>`; // cả đoạn hiện cùng tờ thư
 
 const root = path.join(__dirname, '..');
 const gifPath = path.join(root, GIF_CUOI + '.gif');
@@ -278,14 +278,13 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 .goi{font-family:var(--chu-tay);font-weight:700;font-size:clamp(1.9rem,8.6vw,2.5rem);line-height:1.15;margin-bottom:10px}
 /* tờ thư: lớp giấy mờ để chữ đọc rõ dù trời và đồi phía sau đổi màu */
 .la-thu{width:100%;max-width:27em;text-align:left;padding:20px 22px 22px;border-radius:14px;
-  background:rgba(255,251,243,.62);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  background:rgba(255,251,243,.82); /* không dùng kính mờ: Safari trên iPhone hay vẽ thiếu chữ bên trong lớp kính mờ */
   box-shadow:0 14px 34px -20px rgba(30,24,50,.5),0 0 0 1px rgba(255,255,255,.35) inset}
 .tho{font-style:italic;text-align:center;font-size:clamp(1.12rem,4.8vw,1.3rem);line-height:1.7;margin-top:.9em}
 .ban-ngan .tho{font-size:clamp(1.2rem,5.2vw,1.45rem);text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8)}
 .dong-tho{display:block}
-.dong-tho.len{transition-delay:calc(.6s + var(--i,0) * .45s)} /* thơ hiện chậm, từng dòng một */
+.dong-tho.len{transition-delay:calc(var(--goc,0s) + var(--i,0) * .3s)} /* thơ hiện từng dòng, xong cả khổ trong khoảng 2 giây */
 .doan{font-size:clamp(1.04rem,4.4vw,1.18rem);line-height:1.68;text-wrap:pretty;word-break:keep-all} /* keep-all: cụm chữ Hán như 一三一四 không bị ngắt giữa dòng */
-.cau.len{transform:none;transition:opacity 1s ease;transition-delay:calc(.35s + var(--i,0) * .32s)}
 .cau-lon{font-style:italic;font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.4;max-width:15em;text-wrap:balance;
   text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8);margin-top:10vh}
 .loi-dan{font-style:italic;font-size:clamp(.88rem,4vw,1rem);color:#5A6478;margin-bottom:6px;text-wrap:balance}
@@ -594,10 +593,10 @@ const khucHtml = CAU_CHUYEN.map((k, n) => `
   <section class="khuc">
     <div class="noi">
       <div class="ban-ngan">
-        ${!k.tho && cau(k.doan).length === 1 && THU_NGAN[n + 1].join(' ') === k.doan ? `<p class="cau-lon len">${esc(k.doan)}</p>` : dongNgan(THU_NGAN[n + 1]) + khoTho(k.tho, THU_NGAN[n + 1].length + 1)}
+        ${!k.tho && cau(k.doan).length === 1 && THU_NGAN[n + 1].join(' ') === k.doan ? `<p class="cau-lon len">${esc(k.doan)}</p>` : dongNgan(THU_NGAN[n + 1]) + khoTho(k.tho, THU_NGAN[n + 1].length * 0.28 + 0.3)}
       </div>
       <div class="ban-dai">
-        ${!k.tho && cau(k.doan).length === 1 ? `<p class="cau-lon len">${esc(k.doan)}</p>` : `<div class="la-thu len">${doanThu(k.doan, 1)}${khoTho(k.tho, cau(k.doan).length + 2)}</div>`}
+        ${!k.tho && cau(k.doan).length === 1 ? `<p class="cau-lon len">${esc(k.doan)}</p>` : `<div class="la-thu len">${doanThu(k.doan)}${khoTho(k.tho, 0.4)}</div>`}
       </div>
     </div>
   </section>`).join('\n');
@@ -645,7 +644,7 @@ const THAN = `<!-- ============================================================
       <div class="ban-dai">
         <div class="la-thu len">
           <p class="goi">${esc(MO_DAU.goi)}</p>
-          ${doanThu(MO_DAU.doan, 1)}
+          ${doanThu(MO_DAU.doan)}
         </div>
       </div>
       <p class="nhac len" style="--i:${cau(MO_DAU.doan).length + 2}">${esc(MO_DAU.nhac)}
