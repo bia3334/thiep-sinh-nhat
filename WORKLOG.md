@@ -93,7 +93,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 3. Nhạc: chờ owner nghe hai bản tự soạn. Nếu owner vẫn muốn đúng "Thanh Tâm" và "Cứ Thế" thì cần owner gửi file (mua hoặc tải từ tài khoản có quyền) và chỉ đoạn. Khi đó repo nên để private.
 4. Agent chưa xem được GIF chạy liên tục, chỉ so được từng khung. Độ mượt do owner kiểm tra. Tương tự, thiệp kéo mới được chụp từng mốc ở cỡ 390x844, chưa thử trên điện thoại thật.
 5. Chưa chốt cách đưa thiệp tới tay cô ấy (đường dẫn nào, mã QR hay gửi tin nhắn). Mật mã chỉ kiểm tra ngay trên trang nên không phải là bảo mật thật.
-6. Trang công khai để xem thử: repo đang public, `has_pages` là false. Agent không bật được Pages (API Pages bị proxy chặn). Đã thêm `index.html` (chuyển sang `thiep.html`) và `.nojekyll`. Owner bật ở Settings, Pages, Deploy from a branch, nhánh `thiep-keo`, thư mục `/ (root)`. Địa chỉ sẽ là https://bia3334.github.io/thiep-sinh-nhat/ . Trang và repo công khai thì ai có đường dẫn cũng đọc được thư và thấy mật mã trong code.
+6. Trang công khai: owner đã bật GitHub Pages từ nhánh `thiep-keo` (03/12), mỗi lần đẩy lên là tự đăng lại. Địa chỉ: https://bia3334.github.io/thiep-sinh-nhat/ (trang gốc chuyển sang `thiep.html`). Mạng của phiên cloud không vào được github.io nên agent chỉ kiểm được qua danh sách deployment. Trang và repo công khai: ai có đường dẫn cũng đọc được thư và thấy mật mã trong code.
 
 ## 6. Làm việc với script
 
