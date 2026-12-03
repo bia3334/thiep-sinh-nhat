@@ -38,19 +38,27 @@ const THU = [
   'Vậy em có muốn cùng anh đồng hành qua quãng đời phía trước không?',
   'Và điều quan trọng nhất của ngày hôm nay: chúc mừng sinh nhật em, tình yêu của đời anh.',
 ];
-// BẢN NGẮN (hiện mặc định): những câu quan trọng nhặt nguyên văn từ THU, mỗi đoạn một mảng, cùng thứ tự.
+// BẢN NGẮN (hiện mặc định): giữ đủ mạch từng đoạn, chỉ lược câu phụ. Nhặt nguyên văn từ THU, mỗi màn một mảng, cùng thứ tự.
 // Chỉ được nhặt chữ có sẵn trong đoạn tương ứng (riêng chữ đầu dòng có thể viết hoa), script kiểm khi dựng.
 // Dòng ngắn như ngày tháng, con số thì hiện to bằng chữ viết tay. Đoạn cuối dùng chung với bản dài nên không có ở đây.
 const THU_NGAN = [
-  ['Kỉ niệm rốt cuộc là gì,', 'mà mỗi lần nhắc đến, lòng người vừa thấy hạnh phúc lại vừa thấy đau.'],
-  ['21/10.', 'Anh nhìn thấy nỗi buồn trong mắt em.', 'Anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.'],
-  ['Em có tin vào duyên số không?', 'Anh thì tin.', 'Vô tình gặp gỡ, rồi thích, rồi yêu.'],
-  ['Chồng tương lai của em phải là một người giỏi giang.', 'Anh xin phép được nộp đơn ứng tuyển vào vị trí ấy.', 'Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.'],
-  ['Người ta không bói ra được khi nào em gặp chồng.', 'Vì chúng mình đã gặp nhau từ rất lâu rồi.'],
-  ['Em từng hỏi anh, vì sao anh yêu em.'], // khổ thơ của màn này hiện ở cả hai bản
-  ['Đến nhà thơ còn chẳng trả lời được, thì anh đành chịu thôi.', 'Anh yêu em vì em là em, chẳng vì điều gì khác.'],
-  ['Yêu là phải nói, nhớ là phải tìm.', 'Anh yêu em, rất nhiều.'],
-  ['1314', '"một đời một kiếp"', 'Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.'],
+  ['Đôi lúc anh tự hỏi, kỉ niệm rốt cuộc là gì,', 'mà mỗi lần nhắc đến, lòng người vừa thấy hạnh phúc lại vừa thấy đau.',
+    'Cả hai ta đều từng có những kỉ niệm đẹp,', 'và cũng đều từng mang những vết thương từ những người đã cũ.'],
+  ['Có một ngày anh vẫn nhớ rất rõ:', '21/10.', 'Hôm ấy em kể anh nghe câu chuyện của em, và anh nhìn thấy nỗi buồn trong mắt em.',
+    'Cũng chính hôm ấy, anh trải lòng với em về câu chuyện của riêng mình.', 'Sau cuộc trò chuyện đó, anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.'],
+  ['Em có tin vào duyên số không?', 'Anh thì tin.', 'Với anh, tình yêu là một loại duyên:', 'vô tình gặp gỡ, rồi thích, rồi yêu.',
+    'Anh chưa từng dự định trước điều gì, vậy mà vẫn rung động trước em nhanh đến thế.'],
+  ['Anh nhớ có lần em nói, chồng tương lai của em phải là một người giỏi giang.', 'Vậy thì hôm nay, anh xin phép được nộp đơn ứng tuyển vào vị trí ấy.',
+    'Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.'],
+  ['Anh cũng nhớ chuyện người ta không bói ra được khi nào em gặp chồng.', 'Em biết vì sao không?', 'Vì chúng mình đã gặp nhau từ rất lâu rồi.',
+    'Thầy bói chỉ mải xem những chuyện chưa xảy ra, mà quên mất phải nhìn lại những chuyện đã xảy ra.'],
+  ['Em từng hỏi anh, vì sao anh yêu em.', 'Thú thật là anh cũng không biết nữa.', 'Ngay cả Xuân Quỳnh cũng từng băn khoăn y như vậy trong bài "Sóng":'], // khổ thơ hiện ngay bên dưới
+  ['Đến nhà thơ còn chẳng trả lời được, thì anh đành chịu thôi.', 'Có những người rất thích ăn chuối, nhưng lại chẳng thích kem chuối, bánh chuối hay bất cứ món gì làm từ chuối.',
+    'Họ chỉ thích đúng trái chuối, nguyên vẹn như nó vốn là.', 'Anh yêu em vì em là em, chẳng vì điều gì khác.'],
+  ['Anh có thể nghĩ ra hàng trăm lí do để dừng cảm xúc ấy lại,', 'nhưng tất cả đều trở nên vô nghĩa mỗi khi anh nhìn thấy em.',
+    'Yêu là phải nói, nhớ là phải tìm.', 'Anh yêu em, rất nhiều.'],
+  ['Đã đến lúc mình gác lại những kỉ niệm cũ, để cùng nhau viết tiếp những kỉ niệm của riêng hai đứa mình.', '1314',
+    'đọc là yī sān yī sì (一三一四), nghe gần giống yī shēng yī shì (一生一世),', 'nghĩa là "một đời một kiếp".', 'Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.'],
   ['Vậy em có muốn cùng anh đồng hành qua quãng đời phía trước không?'],
 ];
 if (THU_NGAN.length !== THU.length - 1) throw new Error('Bản ngắn phải có đúng một mục cho mỗi đoạn thư, trừ đoạn cuối.');
@@ -249,9 +257,9 @@ p{margin:0}
 /* hai bản thư: mặc định bản ngắn, thêm lớp doc-dai vào body thì hiện bản dài */
 body:not(.doc-dai) .ban-dai, body.doc-dai .ban-ngan{display:none!important}
 div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-items:center}
-.y{font-style:italic;font-size:clamp(1.28rem,5.6vw,1.6rem);line-height:1.42;max-width:16em;text-wrap:balance;
+.y{font-style:italic;font-size:clamp(1.1rem,4.8vw,1.42rem);line-height:1.42;max-width:18em;text-wrap:balance;word-break:keep-all;
   text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8)}
-.y + .y, .y-so + .y, .y + .y-so{margin-top:.7em}
+.y + .y, .y-so + .y, .y + .y-so{margin-top:.55em}
 .y-so{font-family:var(--chu-tay);font-weight:700;font-size:clamp(2.6rem,12vw,3.4rem);line-height:1.1;
   text-shadow:0 0 18px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8)}
 /* hai nút cuối thiệp */

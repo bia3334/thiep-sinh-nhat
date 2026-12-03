@@ -71,7 +71,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Đầm vàng: bèo nhún đặt ở vai bên phải tranh, dây mảnh có nơ ở vai bên trái tranh, giữ đúng như ảnh mẫu. Vì bó hoa nằm bên phải nên bèo nhún bị bó hoa che gần hết. Nếu owner muốn thấy bèo nhún thì lật đầm (bèo sang vai bên trái tranh, nơ bị che).
 - Đầm vàng: màu nền `#F7EBB4`, nơ `#4A6FB0`, lấy theo ảnh. Ren thêu vẽ thành các bông năm cánh nhỏ màu kem, không vẽ chi tiết hoa văn thật.
 - Nét mặt khi bật `NET_MAT` (vẽ ở `netMat()` và `mat()`): mắt nâu sẫm, mí trên đậm, chân mày ngang mảnh dưới mái thưa, mũi một nét cong, môi hồng san hô. Hiện đang tắt.
-- Bản ngắn (`THU_NGAN`): agent tự nhặt câu, owner chưa duyệt. Mỗi màn hai, ba câu lấy nguyên văn từ đoạn tương ứng, chỉ viết hoa chữ đầu dòng. "21/10." và "1314" hiện to bằng chữ viết tay. Câu hỏi "Vậy em có muốn..." giống bản dài. Bản ngắn hiện chữ to trên trời, không có tờ thư.
+- Bản ngắn (`THU_NGAN`): agent tự nhặt câu từ lá thư, chỉ viết hoa chữ đầu dòng. "21/10." và "1314" hiện to bằng chữ viết tay. Câu hỏi "Vậy em có muốn..." giống bản dài. Bản ngắn hiện chữ trên trời, không có tờ thư.
 - Hai nút cuối thiệp: owner nói "chọn lại hoặc đọc bản dài", agent hiểu "chọn lại" là xem lại từ đầu. Nút chính "Đọc thư đầy đủ" (ở bản dài thì thành "Đọc bản ngắn"), nút phụ "Xem lại từ đầu". Bấm nút nào thì trang mờ đi, về đầu, rồi hiện lại từ màn mở đầu.
 - Pháo hoa: màn cuối đổi sang trời chạng vạng (mặt trời lặn hẳn, sao hiện lên), các màn thư vẫn đi từ rạng đông tới hoàng hôn, câu hỏi cuối rơi đúng hoàng hôn. Pháo nổ ở khoảng trời phía trên tờ tranh và hai bên, nằm sau tờ tranh nên không che hình. Sáu quả đầu bắn dồn, sau đó thưa dần. Chỉ chạy khi màn cuối đang hiện, tắt nếu máy bật giảm chuyển động. Màu pháo lấy từ bảng màu tranh (vàng, hồng, xanh nhạt, kem, tím nhạt, cam).
 - Màn cuối thu tờ tranh còn tối đa 340px, hạ xuống 17% màn hình để chừa trời cho pháo hoa.
@@ -79,7 +79,7 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Cách phát: nhạc bắt đầu khi nhập đúng 1314 (lần bấm phím đầu tiên mở loa vì trình duyệt chỉ cho phát tiếng sau khi người xem bấm). Tới màn cuối thì chuyển sang bản sinh nhật, rời màn cuối thì quay về. Nút tắt bật nhạc ở góc trên bên phải. Rời ứng dụng thì nhạc tạm dừng. Trên iPhone có đặt chế độ phát để gạt im lặng vẫn nghe.
 - Owner báo không nghe thấy nhạc (01/12, chưa rõ máy và trình duyệt). Agent thêm: phát mẫu rỗng và một thẻ audio im lặng ngay lần bấm phím đầu để mở loa iPhone, bấm bất kỳ đâu sẽ mở lại loa nếu còn bị chặn, sau 1,5 giây mà loa chưa chạy thì nút nhạc nhấp nháy mời bấm. Chưa xác nhận được trên máy thật.
 - Lá thư bản 03/12 bày thành mười màn: đoạn đầu ở màn mở đầu, đoạn "Em từng hỏi anh..." cùng khổ thơ là một màn, đoạn "Đến nhà thơ..." là màn kế tiếp, đoạn cuối gắn vào tờ tranh. Khổ thơ hiện ở cả hai bản, chữ nghiêng, căn giữa, giữ nguyên bốn dòng, hiện chậm từng dòng.
-- Bản ngắn cho các màn mới (agent nhặt, owner chưa duyệt): duyên số "Em có tin vào duyên số không? / Anh thì tin. / Vô tình gặp gỡ, rồi thích, rồi yêu."; màn thơ "Em từng hỏi anh, vì sao anh yêu em." rồi khổ thơ; màn chuối "Đến nhà thơ còn chẳng trả lời được, thì anh đành chịu thôi. / Anh yêu em vì em là em, chẳng vì điều gì khác."; màn mới "Yêu là phải nói, nhớ là phải tìm. / Anh yêu em, rất nhiều."
+- Bản ngắn: owner chê bản đầu quá ít thông tin (03/12). Bản hiện tại giữ đủ mạch từng màn, chỉ lược câu phụ, khoảng 3 tới 5 câu mỗi màn, vẫn nguyên văn. Màn 1314 có thêm câu giải nghĩa yī sān yī sì. Chữ bản ngắn thu còn khoảng 19px ở điện thoại để mọi màn dừng trước đỉnh núi (đo ở 390x844: chữ kết thúc trước 54% chiều cao). Owner chưa duyệt từng câu.
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -177,3 +177,4 @@ Những điều dễ vấp:
 | 01/12 | Tự soạn nhạc hộp nhạc (bản lá thư và Happy Birthday), nhúng vào thiệp, chuyển bài ở màn pháo hoa, nút tắt nhạc |
 | 01/12 | Owner không nghe thấy nhạc: thêm các bước mở loa cho iPhone và nút nhạc nhấp nháy khi loa bị chặn |
 | 03/12 | Thay lá thư bằng bản owner sửa: thêm khổ thơ "Sóng", đoạn duyên số và đoạn "anh yêu em, rất nhiều", cập nhật bản ngắn |
+| 03/12 | Bản ngắn thêm ý theo góp ý của owner (quá ít thông tin), thu cỡ chữ cho vừa màn hình |
