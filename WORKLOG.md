@@ -10,7 +10,7 @@ Repo này (`bia3334/thiep-sinh-nhat`) là một dự án riêng, KHÔNG thuộc 
 
 - Owner muốn làm một tấm thiệp sinh nhật.
 - Thiệp vừa là lời chúc sinh nhật vừa là lời tỏ tình.
-- Thiệp kéo (`thiep.html`) đã có lá thư thật của owner (gửi ngày 01/12). Còn thiếu tên ký dưới lời chúc.
+- Thiệp kéo (`thiep.html`) đã có lá thư thật của owner, bản sửa gửi ngày 03/12 (thêm ý duyên số, khổ thơ "Sóng" của Xuân Quỳnh và đoạn "anh yêu em, rất nhiều"). Còn thiếu tên ký dưới lời chúc.
 - Nhân vật: một cô gái (vẽ theo ảnh owner gửi trong chat) đứng giữa cảnh Đà Lạt, một tay ôm đoá hoa, tay kia ôm bé thỏ bông.
 
 ## 2. Hiện có gì
@@ -78,6 +78,8 @@ Bản xem thử thiệp kéo (Artifact riêng tư của owner): https://claude.a
 - Nhạc tự soạn (`tools/lam-nhac.py`, ra `nhac/thu.mp3` và `nhac/sinh-nhat.mp3`): bản "lá thư" là giai điệu agent tự soạn, Rê trưởng, 76 nhịp mỗi phút, dài 2 phút 10 giây, lặp lại. Bản "sinh nhật" là Happy Birthday (giai điệu đã thuộc phạm vi công cộng) bằng hộp nhạc, nhịp 3/4, hai lượt, 39 giây. Agent không nghe được nên chỉ kiểm bằng số đo (không rè, giai điệu chiếm phần lớn năng lượng ở dải loa điện thoại). Owner cần nghe và duyệt.
 - Cách phát: nhạc bắt đầu khi nhập đúng 1314 (lần bấm phím đầu tiên mở loa vì trình duyệt chỉ cho phát tiếng sau khi người xem bấm). Tới màn cuối thì chuyển sang bản sinh nhật, rời màn cuối thì quay về. Nút tắt bật nhạc ở góc trên bên phải. Rời ứng dụng thì nhạc tạm dừng. Trên iPhone có đặt chế độ phát để gạt im lặng vẫn nghe.
 - Owner báo không nghe thấy nhạc (01/12, chưa rõ máy và trình duyệt). Agent thêm: phát mẫu rỗng và một thẻ audio im lặng ngay lần bấm phím đầu để mở loa iPhone, bấm bất kỳ đâu sẽ mở lại loa nếu còn bị chặn, sau 1,5 giây mà loa chưa chạy thì nút nhạc nhấp nháy mời bấm. Chưa xác nhận được trên máy thật.
+- Lá thư bản 03/12 bày thành mười màn: đoạn đầu ở màn mở đầu, đoạn "Em từng hỏi anh..." cùng khổ thơ là một màn, đoạn "Đến nhà thơ..." là màn kế tiếp, đoạn cuối gắn vào tờ tranh. Khổ thơ hiện ở cả hai bản, chữ nghiêng, căn giữa, giữ nguyên bốn dòng, hiện chậm từng dòng.
+- Bản ngắn cho các màn mới (agent nhặt, owner chưa duyệt): duyên số "Em có tin vào duyên số không? / Anh thì tin. / Vô tình gặp gỡ, rồi thích, rồi yêu."; màn thơ "Em từng hỏi anh, vì sao anh yêu em." rồi khổ thơ; màn chuối "Đến nhà thơ còn chẳng trả lời được, thì anh đành chịu thôi. / Anh yêu em vì em là em, chẳng vì điều gì khác."; màn mới "Yêu là phải nói, nhớ là phải tìm. / Anh yêu em, rất nhiều."
 - Yếm: nền trắng, viền chỉ nâu vàng, đường may chấm, một trái tim nhỏ. Owner chưa nói màu và hoạ tiết thật.
 - Mũi thỏ hồng và lớp lót tai màu kem: đoán theo dòng Luxe Bunny, chưa xem được ảnh sản phẩm.
 - Phông chữ thêu: Charm đậm, chọn sau khi so 6 phông có dấu tiếng Việt với mẫu chữ owner gửi. Màu chỉ `#B5823A`.
@@ -105,7 +107,7 @@ node tools/dung-thiep.js                            # dựng lại thiep.html (c
 
 Thiệp kéo (`tools/dung-thiep.js`):
 
-- Sửa lời ở khối "NỘI DUNG" đầu file. Lá thư nằm ở mảng `THU`, mỗi phần tử một đoạn. `LOI_DAN` và `LOI_CUOI` phải ghép lại đúng bằng đoạn cuối của `THU`, script báo lỗi nếu lệch. Câu được tách tự động sau dấu chấm, chấm hỏi, chấm than.
+- Sửa lời ở khối "NỘI DUNG" đầu file. Lá thư nằm ở mảng `THU`, mỗi phần tử một màn: chuỗi là một đoạn văn, `{ doan, tho }` là đoạn văn kèm khổ thơ. `LOI_DAN` và `LOI_CUOI` phải ghép lại đúng bằng đoạn cuối của `THU`, script báo lỗi nếu lệch. Câu được tách tự động sau dấu chấm, chấm hỏi, chấm than.
 - Màu trời: bảy mốc gốc ở `MOC_MAU`, script tự chia đều cho màn mở đầu và các màn thư. Màn cuối dùng riêng mốc `DEM` (chạng vạng, có `sao: 1` để hiện sao).
 - Nhạc: chạy `python3 tools/lam-nhac.py` (cần numpy, ffmpeg có libmp3lame) rồi `node tools/dung-thiep.js`. Nốt nhạc viết thẳng trong script dạng (số MIDI, số phách). Thiếu thư mục `nhac/` thì thiệp vẫn dựng được, chỉ không có nhạc. Nhạc làm thiệp nặng thêm khoảng 2 MB.
 - Pháo hoa vẽ bằng canvas `#phao-hoa` (z-index 0, sau tờ tranh), bật tắt theo việc màn cuối vào hay ra khỏi vùng giữa màn hình. Thêm hay bớt đoạn thư không cần sửa bảng màu.
@@ -174,3 +176,4 @@ Những điều dễ vấp:
 | 01/12 | Thêm index.html và .nojekyll để owner bật GitHub Pages xem thử |
 | 01/12 | Tự soạn nhạc hộp nhạc (bản lá thư và Happy Birthday), nhúng vào thiệp, chuyển bài ở màn pháo hoa, nút tắt nhạc |
 | 01/12 | Owner không nghe thấy nhạc: thêm các bước mở loa cho iPhone và nút nhạc nhấp nháy khi loa bị chặn |
+| 03/12 | Thay lá thư bằng bản owner sửa: thêm khổ thơ "Sóng", đoạn duyên số và đoạn "anh yêu em, rất nhiều", cập nhật bản ngắn |

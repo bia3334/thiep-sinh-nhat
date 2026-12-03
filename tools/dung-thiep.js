@@ -20,16 +20,20 @@ const MAT_MA = '1314';
 const TIEU_DE_TAB = 'Thiệp gửi Thư';
 // Màn khoá: câu của owner, giữ nguyên từng chữ, chỉ ngắt dòng cho vừa màn hình. Bốn ô mật mã nằm ngay dưới.
 const KHOA = { tieuDe: ['Hôm nay là 1 ngày đẹp trời', 'anh rất thích em', 'thấy thế nào'], phu: 'Nhập bốn số để mở thiệp' };
-// LÁ THƯ: nguyên văn của owner, mỗi phần tử là một đoạn. Không sửa chữ nào.
+// LÁ THƯ: nguyên văn của owner (bản gửi ngày 03/12), mỗi phần tử là một màn. Không sửa chữ nào.
+// Màn có thơ viết dạng { doan, tho }: đoạn văn trước, các dòng thơ hiện ngay bên dưới, giữ nguyên xuống dòng.
 // Đoạn đầu nằm ở màn mở đầu, đoạn cuối gắn vào tờ tranh, các đoạn giữa mỗi đoạn một màn kéo.
 // Trong một đoạn, từng câu hiện ra lần lượt.
 const THU = [
   'Đôi lúc anh tự hỏi, kỉ niệm rốt cuộc là gì, mà mỗi lần nhắc đến, lòng người vừa thấy hạnh phúc lại vừa thấy đau. Anh nghĩ cả hai ta đều từng có những kỉ niệm đẹp, và cũng đều từng mang những vết thương từ những người đã cũ.',
-  'Anh không biết mình bắt đầu có tình cảm với em từ khi nào. Nhưng anh vẫn nhớ rõ một ngày: 21/10. Hôm ấy em kể anh nghe câu chuyện của em, và anh nhìn thấy nỗi buồn trong mắt em. Trong lòng anh chợt dâng lên một cảm giác rất lạ. Cũng chính hôm ấy, anh trải lòng với em về câu chuyện của riêng mình. Sau cuộc trò chuyện đó, anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.',
-  'Em có tin vào duyên số không? Với anh, những chuyện xảy ra sau ngày hôm ấy giống như những chất xúc tác, cứ từng chút một đưa anh lại gần em hơn.',
+  'Có một ngày anh vẫn nhớ rất rõ: 21/10. Hôm ấy em kể anh nghe câu chuyện của em, và anh nhìn thấy nỗi buồn trong mắt em. Trong lòng anh chợt dâng lên một cảm giác rất lạ. Cũng chính hôm ấy, anh trải lòng với em về câu chuyện của riêng mình. Sau cuộc trò chuyện đó, anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.',
+  'Em có tin vào duyên số không? Anh thì tin. Với anh, tình yêu là một loại duyên: vô tình gặp gỡ, rồi thích, rồi yêu. Anh chưa từng dự định trước điều gì, vậy mà vẫn rung động trước em nhanh đến thế. Những chuyện xảy ra sau ngày hôm ấy giống như những chất xúc tác, cứ từng chút một đưa anh lại gần em hơn.',
   'Anh nhớ có lần em nói, chồng tương lai của em phải là một người giỏi giang. Vậy thì hôm nay, anh xin phép được nộp đơn ứng tuyển vào vị trí ấy. Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.',
   'Anh cũng nhớ chuyện người ta không bói ra được khi nào em gặp chồng. Em biết vì sao không? Vì chúng mình đã gặp nhau từ rất lâu rồi. Thầy bói chỉ mải xem những chuyện chưa xảy ra, mà quên mất phải nhìn lại những chuyện đã xảy ra.',
-  'Em từng hỏi anh, vì sao anh yêu em. Thật lòng, anh cũng không biết nữa. Có những người rất thích ăn chuối, nhưng lại chẳng thích kem chuối, bánh chuối hay bất cứ món gì làm từ chuối. Họ chỉ thích đúng trái chuối, nguyên vẹn như nó vốn là. Anh nghĩ tình yêu cũng vậy. Anh yêu em vì em là em, chẳng vì điều gì khác.',
+  { doan: 'Em từng hỏi anh, vì sao anh yêu em. Người ta thường nói, yêu ai thì cũng phải có lý do. Còn anh, thú thật là anh cũng không biết nữa. Ngay cả Xuân Quỳnh cũng từng băn khoăn y như vậy trong bài "Sóng":',
+    tho: ['Sóng bắt đầu từ gió', 'Gió bắt đầu từ đâu?', 'Em cũng không biết nữa', 'Khi nào ta yêu nhau'] },
+  'Đến nhà thơ còn chẳng trả lời được, thì anh đành chịu thôi. Có những người rất thích ăn chuối, nhưng lại chẳng thích kem chuối, bánh chuối hay bất cứ món gì làm từ chuối. Họ chỉ thích đúng trái chuối, nguyên vẹn như nó vốn là. Anh nghĩ tình yêu cũng vậy. Anh yêu em vì em là em, chẳng vì điều gì khác.',
+  'Anh có thể nghĩ ra hàng trăm lí do để dừng cảm xúc ấy lại, nhưng tất cả đều trở nên vô nghĩa mỗi khi anh nhìn thấy em. Người ta nói, yêu là phải nói, nhớ là phải tìm. Anh không biết mình đã rung động và yêu em từ lúc nào, nhưng có một điều anh dám chắc: anh yêu em, rất nhiều.',
   'Anh nghĩ đã đến lúc mình gác lại những kỉ niệm cũ, để cùng nhau viết tiếp những kỉ niệm của riêng hai đứa mình. Con số 1314 em nhập lúc đầu, đọc là yī sān yī sì (一三一四), nghe gần giống yī shēng yī shì (一生一世), nghĩa là "một đời một kiếp". Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.',
   'Vậy em có muốn cùng anh đồng hành qua quãng đời phía trước không?',
   'Và điều quan trọng nhất của ngày hôm nay: chúc mừng sinh nhật em, tình yêu của đời anh.',
@@ -40,25 +44,28 @@ const THU = [
 const THU_NGAN = [
   ['Kỉ niệm rốt cuộc là gì,', 'mà mỗi lần nhắc đến, lòng người vừa thấy hạnh phúc lại vừa thấy đau.'],
   ['21/10.', 'Anh nhìn thấy nỗi buồn trong mắt em.', 'Anh nhận ra mình muốn được nắm tay em, dắt em ra khỏi những kỉ niệm buồn kia.'],
-  ['Em có tin vào duyên số không?', 'Từng chút một đưa anh lại gần em hơn.'],
+  ['Em có tin vào duyên số không?', 'Anh thì tin.', 'Vô tình gặp gỡ, rồi thích, rồi yêu.'],
   ['Chồng tương lai của em phải là một người giỏi giang.', 'Anh xin phép được nộp đơn ứng tuyển vào vị trí ấy.', 'Hồ sơ có thể chưa hoàn hảo, nhưng ứng viên thì vô cùng thật lòng.'],
   ['Người ta không bói ra được khi nào em gặp chồng.', 'Vì chúng mình đã gặp nhau từ rất lâu rồi.'],
-  ['Em từng hỏi anh, vì sao anh yêu em.', 'Anh yêu em vì em là em, chẳng vì điều gì khác.'],
+  ['Em từng hỏi anh, vì sao anh yêu em.'], // khổ thơ của màn này hiện ở cả hai bản
+  ['Đến nhà thơ còn chẳng trả lời được, thì anh đành chịu thôi.', 'Anh yêu em vì em là em, chẳng vì điều gì khác.'],
+  ['Yêu là phải nói, nhớ là phải tìm.', 'Anh yêu em, rất nhiều.'],
   ['1314', '"một đời một kiếp"', 'Con số nhỏ ấy, anh nhờ nó nói thay lòng mình.'],
   ['Vậy em có muốn cùng anh đồng hành qua quãng đời phía trước không?'],
 ];
 if (THU_NGAN.length !== THU.length - 1) throw new Error('Bản ngắn phải có đúng một mục cho mỗi đoạn thư, trừ đoạn cuối.');
+const vanBan = (man) => (typeof man === 'string' ? man : man.doan); // phần văn xuôi của một màn
 THU_NGAN.forEach((dong, i) => dong.forEach((d) => {
-  const goc = THU[i], vt = goc.toLowerCase().indexOf(d.toLowerCase());
+  const goc = vanBan(THU[i]), vt = goc.toLowerCase().indexOf(d.toLowerCase());
   if (vt < 0 || goc.slice(vt + 1, vt + d.length) !== d.slice(1)) throw new Error(`Bản ngắn, đoạn ${i + 1}: "${d}" không có nguyên văn trong lá thư.`);
 }));
 // Hai nút cuối thiệp: xem lại từ đầu, hoặc đổi sang bản kia.
 const NUT = { lai: 'Xem lại từ đầu', dai: 'Đọc thư đầy đủ', ngan: 'Đọc bản ngắn' };
 const cau = (doan) => doan.split(/(?<=[.?!])\s+(?=\S)/); // tách đoạn thành từng câu, giữ nguyên chữ
 
-const MO_DAU = { goi: 'Gửi Thư,', doan: THU[0], nhac: 'Kéo xuống nha' };
+const MO_DAU = { goi: 'Gửi Thư,', doan: vanBan(THU[0]), nhac: 'Kéo xuống nha' };
 // Mỗi màn kéo là một đoạn thư. Đoạn chỉ có một câu thì hiện to ở giữa trời, không nằm trên tờ thư.
-const CAU_CHUYEN = THU.slice(1, -1).map((doan) => ({ doan }));
+const CAU_CHUYEN = THU.slice(1, -1).map((man) => (typeof man === 'string' ? { doan: man } : man));
 // Đoạn cuối gắn vào tờ tranh: một dòng dẫn nhỏ, rồi lời chúc viết tay ngắt làm hai dòng.
 const LOI_DAN = 'Và điều quan trọng nhất của ngày hôm nay:';
 const LOI_CUOI = ['chúc mừng sinh nhật em,', 'tình yêu của đời anh.'];
@@ -183,6 +190,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const dongChu = (arr, lop = 'dong-chu', batDau = 0) => arr.map((s, i) => `<p class="${lop} len" style="--i:${batDau + i}">${esc(s)}</p>`).join('\n      ');
 // một đoạn thư: các câu nằm liền nhau như đoạn văn, câu nào tới lượt thì hiện ra
 const dongNgan = (arr) => arr.map((d, i) => `<p class="${d.length <= 6 ? 'y-so' : 'y'} len" style="--i:${i}">${esc(d)}</p>`).join('\n        ');
+// khổ thơ: mỗi dòng một hàng, hiện lần lượt sau phần văn xuôi
+const khoTho = (tho, batDau = 0) => tho ? `<p class="tho">${tho.map((d, i) => `<span class="dong-tho len" style="--i:${batDau + i}">${esc(d)}</span>`).join('')}</p>` : '';
 const doanThu = (doan, batDau = 0) => `<p class="doan">${cau(doan).map((c, i) => `<span class="cau len" style="--i:${batDau + i}">${esc(c)}</span>`).join(' ')}</p>`;
 
 const root = path.join(__dirname, '..');
@@ -263,6 +272,10 @@ div.ban-ngan, div.ban-dai{width:100%;display:flex;flex-direction:column;align-it
 .la-thu{width:100%;max-width:27em;text-align:left;padding:20px 22px 22px;border-radius:14px;
   background:rgba(255,251,243,.62);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
   box-shadow:0 14px 34px -20px rgba(30,24,50,.5),0 0 0 1px rgba(255,255,255,.35) inset}
+.tho{font-style:italic;text-align:center;font-size:clamp(1.12rem,4.8vw,1.3rem);line-height:1.7;margin-top:.9em}
+.ban-ngan .tho{font-size:clamp(1.2rem,5.2vw,1.45rem);text-shadow:0 0 16px rgba(255,247,232,.95),0 0 4px rgba(255,247,232,.8)}
+.dong-tho{display:block}
+.dong-tho.len{transition-delay:calc(.6s + var(--i,0) * .45s)} /* thơ hiện chậm, từng dòng một */
 .doan{font-size:clamp(1.04rem,4.4vw,1.18rem);line-height:1.68;text-wrap:pretty;word-break:keep-all} /* keep-all: cụm chữ Hán như 一三一四 không bị ngắt giữa dòng */
 .cau.len{transform:none;transition:opacity 1s ease;transition-delay:calc(.35s + var(--i,0) * .32s)}
 .cau-lon{font-style:italic;font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.4;max-width:15em;text-wrap:balance;
@@ -573,10 +586,10 @@ const khucHtml = CAU_CHUYEN.map((k, n) => `
   <section class="khuc">
     <div class="noi">
       <div class="ban-ngan">
-        ${cau(k.doan).length === 1 && THU_NGAN[n + 1].join(' ') === k.doan ? `<p class="cau-lon len">${esc(k.doan)}</p>` : dongNgan(THU_NGAN[n + 1])}
+        ${!k.tho && cau(k.doan).length === 1 && THU_NGAN[n + 1].join(' ') === k.doan ? `<p class="cau-lon len">${esc(k.doan)}</p>` : dongNgan(THU_NGAN[n + 1]) + khoTho(k.tho, THU_NGAN[n + 1].length + 1)}
       </div>
       <div class="ban-dai">
-        ${cau(k.doan).length === 1 ? `<p class="cau-lon len">${esc(k.doan)}</p>` : `<div class="la-thu len">${doanThu(k.doan, 1)}</div>`}
+        ${!k.tho && cau(k.doan).length === 1 ? `<p class="cau-lon len">${esc(k.doan)}</p>` : `<div class="la-thu len">${doanThu(k.doan, 1)}${khoTho(k.tho, cau(k.doan).length + 2)}</div>`}
       </div>
     </div>
   </section>`).join('\n');
